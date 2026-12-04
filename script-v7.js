@@ -1,4 +1,4 @@
-/* EmDiSoftware main script build v10 */
+/* EmDiSoftware main script build v11 */
 (() => {
   const storageKey = "emdisoftware-language";
   const root = document.documentElement;
@@ -25,13 +25,13 @@
       document.title = "EmDiSoftware — small Windows applications";
       document.querySelector('meta[name="description"]').setAttribute(
         "content",
-        "EmDiSoftware provides compact Windows applications: Simpltask, SimplNote, SimplPlayer, SimplPage, SimplClip, and SimplDisk."
+        "EmDiSoftware provides compact Windows applications: Wave, Pidjmail, Simpltask, SimplNote, SimplPlayer, SimplPage, SimplClip, SimplPass, and SimplDisk."
       );
     } else {
       document.title = "EmDiSoftware — маленькие приложения для Windows";
       document.querySelector('meta[name="description"]').setAttribute(
         "content",
-        "EmDiSoftware предоставляет компактные приложения для Windows: Simpltask, SimplNote, SimplPlayer, SimplPage, SimplClip и SimplDisk."
+        "EmDiSoftware предоставляет компактные приложения для Windows: Wave, Pidjmail, Simpltask, SimplNote, SimplPlayer, SimplPage, SimplClip, SimplPass и SimplDisk."
       );
     }
 
