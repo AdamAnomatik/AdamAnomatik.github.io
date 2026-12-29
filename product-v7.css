@@ -409,19 +409,38 @@ h1 {
 .feature-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 28px 40px;
 }
 
 .feature-card {
-  padding: 20px 22px;
+  padding: 18px 0 6px;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+}
+
+/* Break uniform card rhythm & eliminate orphan trailing items on odd counts */
+.feature-grid:has(> .feature-card:last-child:nth-child(odd)) > .feature-card:first-child {
+  grid-column: 1 / -1;
+  padding: 24px 26px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
 }
 
+.feature-grid:has(> .feature-card:last-child:nth-child(odd)) > .feature-card:first-child h3 {
+  font-size: 21px;
+}
+
+.feature-grid:has(> .feature-card:last-child:nth-child(odd)) > .feature-card:first-child p {
+  max-width: 70ch;
+  font-size: 15.5px;
+}
+
 .feature-card h3 {
   margin-bottom: 8px;
-  font-size: 18px;
+  font-size: 17.5px;
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.015em;
@@ -432,8 +451,8 @@ h1 {
   margin-bottom: 0;
   color: var(--text-soft);
   font-size: 14.5px;
-  line-height: 1.55;
-  max-width: 58ch;
+  line-height: 1.58;
+  max-width: 56ch;
 }
 
 .status-panel {

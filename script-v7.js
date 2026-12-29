@@ -1,7 +1,7 @@
-/* EmDiSoftware main script build v15 */
+/* EmDiSoftware main script build v16 */
 (() => {
   const storageKey = "emdisoftware-language";
-  const dlCacheKey = "emdisoftware-gh-downloads-v1";
+  const dlCacheKey = "emdisoftware-gh-downloads-v2";
   const dlCacheTtlMs = 15 * 60 * 1000;
 
   const root = document.documentElement;
@@ -18,8 +18,9 @@
 
   const filterTabs = document.querySelectorAll(".filter-tab[data-filter]");
   const catalogGrid = document.getElementById("catalog-grid");
-  const registerTbody = document.getElementById("register-tbody");
-  const totalDownloadsEl = document.getElementById("total-downloads");
+  const totalRu = document.getElementById("total-downloads-ru");
+  const totalWordRu = document.getElementById("total-downloads-word-ru");
+  const totalEn = document.getElementById("total-downloads-en");
 
   const trackedRepos = [
     "Simpltask-Releases",
@@ -35,7 +36,7 @@
     "Simpltask-Releases": 1692,
     "SimplNote-Releases": 880,
     "SimplPlayer-Releases": 841,
-    "Pidjmail-Releases": 153,
+    "Pidjmail-Releases": 152,
     "Wave": 10,
     "SimplClip-Releases": 6,
     "SimplPass-Releases": 3
@@ -65,15 +66,15 @@
   function renderDownloadStats() {
     const lang = root.lang === "en" ? "en" : "ru";
 
-    /* Update catalog cards & sort descending */
+    /* Update catalog rows & sort descending */
     if (catalogGrid) {
-      const cards = Array.from(catalogGrid.querySelectorAll(".app-coupon"));
-      cards.forEach((card) => {
-        const repo = card.dataset.repo;
+      const rows = Array.from(catalogGrid.querySelectorAll(".catalog-row"));
+      rows.forEach((row) => {
+        const repo = row.dataset.repo;
         if (repo && typeof downloadCounts[repo] === "number") {
           const count = downloadCounts[repo];
-          card.dataset.downloads = String(count);
-          const fullSlot = card.querySelector("[data-dl-full]");
+          row.dataset.downloads = String(count);
+          const fullSlot = row.querySelector("[data-dl-full]");
           if (fullSlot) {
             const word = lang === "en"
               ? (count === 1 ? "download" : "downloads")
@@ -83,47 +84,26 @@
         }
       });
 
-      cards.sort((a, b) => Number(b.dataset.downloads || 0) - Number(a.dataset.downloads || 0));
-      cards.forEach((card) => catalogGrid.appendChild(card));
+      rows.sort((a, b) => Number(b.dataset.downloads || 0) - Number(a.dataset.downloads || 0));
+      rows.forEach((row) => catalogGrid.appendChild(row));
     }
 
     /* Update flagship inline download labels */
-    document.querySelectorAll(".coupon[data-repo]").forEach((card) => {
-      const repo = card.dataset.repo;
+    document.querySelectorAll("[data-repo] [data-dl-label]").forEach((label) => {
+      const parent = label.closest("[data-repo]");
+      const repo = parent?.dataset.repo;
       if (repo && typeof downloadCounts[repo] === "number") {
         const count = downloadCounts[repo];
-        card.dataset.downloads = String(count);
-        const label = card.querySelector("[data-dl-label]");
-        if (label) {
-          label.textContent = formatDownloadPhrase(count, lang);
-        }
+        parent.dataset.downloads = String(count);
+        label.textContent = formatDownloadPhrase(count, lang);
       }
     });
 
-    /* Update release register table & sort descending */
-    if (registerTbody) {
-      const rows = Array.from(registerTbody.querySelectorAll("tr[data-repo]"));
-      rows.forEach((row) => {
-        const repo = row.dataset.repo;
-        if (repo && typeof downloadCounts[repo] === "number") {
-          const count = downloadCounts[repo];
-          row.dataset.downloads = String(count);
-          const cell = row.querySelector("[data-dl-short]");
-          if (cell) {
-            cell.textContent = formatNumber(count, lang);
-          }
-        }
-      });
-
-      rows.sort((a, b) => Number(b.dataset.downloads || 0) - Number(a.dataset.downloads || 0));
-      rows.forEach((row) => registerTbody.appendChild(row));
-    }
-
-    /* Update studio total */
-    if (totalDownloadsEl) {
-      const total = trackedRepos.reduce((sum, repo) => sum + (downloadCounts[repo] || 0), 0);
-      totalDownloadsEl.textContent = formatNumber(total, lang);
-    }
+    /* Update hero total */
+    const total = trackedRepos.reduce((sum, repo) => sum + (downloadCounts[repo] || 0), 0);
+    if (totalRu) totalRu.textContent = formatNumber(total, "ru");
+    if (totalWordRu) totalWordRu.textContent = pluralizeRuDownloads(total);
+    if (totalEn) totalEn.textContent = formatNumber(total, "en");
   }
 
   async function refreshGitHubDownloads() {
@@ -162,7 +142,7 @@
           });
           updated[repo] = sum;
         } catch {
-          // Keep verified fallback count
+          // Keep verified fallback
         }
       })
     );
@@ -196,16 +176,16 @@
     langButton?.setAttribute("aria-label", active === "en" ? "Switch language" : "Переключить язык");
 
     if (active === "en") {
-      document.title = "EmDiSoftware — small Windows applications";
+      document.title = "EmDiSoftware — free local Windows applications";
       document.querySelector('meta[name="description"]')?.setAttribute(
         "content",
-        "EmDiSoftware provides compact Windows applications: Wave, Pidjmail, Simpltask, SimplNote, SimplPlayer, SimplPage, SimplClip, SimplPass, and SimplDisk."
+        "Free local Windows applications by EmDiSoftware: Simpltask, SimplNote, SimplPlayer, Pidjmail, Wave, SimplClip, SimplPass, SimplPage, and SimplDisk."
       );
     } else {
-      document.title = "EmDiSoftware — маленькие приложения для Windows";
+      document.title = "EmDiSoftware — бесплатные локальные приложения для Windows";
       document.querySelector('meta[name="description"]')?.setAttribute(
         "content",
-        "EmDiSoftware предоставляет компактные приложения для Windows: Wave, Pidjmail, Simpltask, SimplNote, SimplPlayer, SimplPage, SimplClip, SimplPass и SimplDisk."
+        "Бесплатные локальные приложения EmDiSoftware для Windows: Simpltask, SimplNote, SimplPlayer, Pidjmail, Wave, SimplClip, SimplPass, SimplPage и SimplDisk."
       );
     }
 
@@ -238,7 +218,6 @@
     applyLanguage(root.lang === "ru" ? "en" : "ru");
   });
 
-  /* Support dialog */
   supportButton?.addEventListener("click", () => {
     supportDialog?.showModal();
   });
@@ -253,7 +232,6 @@
     }
   });
 
-  /* Screenshot inspection lightbox */
   previewTriggers.forEach((trigger) => {
     trigger.addEventListener("click", () => {
       if (!previewDialog || !previewBody) return;
@@ -285,23 +263,22 @@
     }
   });
 
-  /* Catalog filter tabs */
   filterTabs.forEach((tab) => {
     tab.addEventListener("click", () => {
       const target = tab.dataset.filter || "all";
       filterTabs.forEach((item) => {
         item.setAttribute("aria-pressed", item === tab ? "true" : "false");
       });
-      const cards = Array.from(document.querySelectorAll(".app-coupon[data-status]"));
+      const rows = Array.from(document.querySelectorAll(".catalog-row[data-status]"));
       let idx = 0;
-      cards.forEach((card) => {
-        const match = target === "all" || card.dataset.status === target;
-        card.hidden = !match;
-        card.classList.remove("is-entering");
+      rows.forEach((row) => {
+        const match = target === "all" || row.dataset.status === target;
+        row.hidden = !match;
+        row.classList.remove("is-entering");
         if (match) {
-          card.style.animationDelay = `${Math.min(idx * 20, 120)}ms`;
-          void card.offsetWidth;
-          card.classList.add("is-entering");
+          row.style.animationDelay = `${Math.min(idx * 18, 110)}ms`;
+          void row.offsetWidth;
+          row.classList.add("is-entering");
           idx += 1;
         }
       });

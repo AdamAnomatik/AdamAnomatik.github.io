@@ -9,21 +9,21 @@
   <meta name="theme-color" content="#181b21">
   <meta name="color-scheme" content="dark">
 
-  <title>EmDiSoftware — маленькие приложения для Windows</title>
-  <meta name="description" content="EmDiSoftware предоставляет компактные приложения для Windows: Wave, Pidjmail, Simpltask, SimplNote, SimplPlayer, SimplPage, SimplClip, SimplPass и SimplDisk.">
+  <title>EmDiSoftware — бесплатные локальные приложения для Windows</title>
+  <meta name="description" content="Бесплатные локальные приложения EmDiSoftware для Windows: Simpltask, SimplNote, SimplPlayer, Pidjmail, Wave, SimplClip, SimplPass, SimplPage и SimplDisk.">
   <meta name="author" content="EmDiSoftware">
-  <meta name="site-build" content="v15">
+  <meta name="site-build" content="v16">
 
   <link rel="canonical" href="https://adamanomatik.github.io/">
   <link rel="icon" type="image/png" href="./assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
-  <link rel="stylesheet" href="./styles-v7.css?v=15">
+  <link rel="stylesheet" href="./styles-v7.css?v=16">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="EmDiSoftware — маленькие приложения для Windows">
-  <meta property="og:description" content="Компактные приложения для Windows без перегруженного интерфейса.">
+  <meta property="og:title" content="EmDiSoftware — бесплатные локальные приложения для Windows">
+  <meta property="og:description" content="Компактные приложения для Windows без учётных записей и лишнего шума.">
   <meta property="og:url" content="https://adamanomatik.github.io/">
   <meta property="og:image" content="https://adamanomatik.github.io/assets/social-preview.webp">
   <meta property="og:locale" content="ru_RU">
@@ -31,7 +31,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="EmDiSoftware">
-  <meta name="twitter:description" content="Small Windows applications with a clear purpose.">
+  <meta name="twitter:description" content="Free local Windows applications.">
   <meta name="twitter:image" content="https://adamanomatik.github.io/assets/social-preview.webp">
 </head>
 <body id="top">
@@ -41,7 +41,7 @@
   </a>
 
   <header class="site-header">
-    <div class="header-inner">
+    <div class="shell header-inner">
       <a class="brand" href="#top" aria-label="EmDiSoftware">
         <span class="brand-mark">
           <img src="./assets/emdisoftware-logo.webp" alt="EmDiSoftware" width="32" height="32">
@@ -50,6 +50,10 @@
       </a>
 
       <nav class="nav" aria-label="Основная навигация">
+        <a href="#flagships">
+          <span data-lang="ru">Основные</span>
+          <span data-lang="en" hidden>Featured</span>
+        </a>
         <a href="#apps">
           <span data-lang="ru">Каталог</span>
           <span data-lang="en" hidden>Catalog</span>
@@ -74,21 +78,25 @@
     </div>
   </header>
 
-  <main id="main" class="folio-frame">
-    <!-- TOP 3-COLUMN SPREAD -->
-    <section class="folio-spread" aria-label="Обзор приложений EmDiSoftware">
-      <!-- Column 1: Intro + Live Release Table -->
-      <div class="spread-col spread-col--lead">
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" aria-label="EmDiSoftware">
+      <div class="shell hero-grid">
         <div>
           <h1 class="hero-title">
             <span data-lang="ru">Бесплатные локальные приложения</span>
             <span data-lang="en" hidden>Free local applications</span>
           </h1>
 
+          <p class="hero-facts">
+            <span data-lang="ru">Windows 10/11 · 9 программ · <strong id="total-downloads-ru">3 585</strong> <span id="total-downloads-word-ru">скачиваний</span> на GitHub</span>
+            <span data-lang="en" hidden>Windows 10/11 · 9 apps · <strong id="total-downloads-en">3,585</strong> downloads on GitHub</span>
+          </p>
+
           <div class="hero-actions">
             <a class="button button-primary" href="#apps">
-              <span data-lang="ru">Все приложения</span>
-              <span data-lang="en" hidden>All applications</span>
+              <span data-lang="ru">Открыть каталог</span>
+              <span data-lang="en" hidden>Browse catalog</span>
               <span aria-hidden="true">↓</span>
             </a>
             <a class="button button-secondary" href="https://github.com/AdamAnomatik" target="_blank" rel="noopener noreferrer">
@@ -97,305 +105,6 @@
           </div>
         </div>
 
-        <div class="register-box">
-          <div class="register-header">
-            <span data-lang="ru">Актуальные релизы</span>
-            <span data-lang="en" hidden>Current releases</span>
-            <a href="#apps">
-              <span data-lang="ru">Все 9 →</span>
-              <span data-lang="en" hidden>All 9 →</span>
-            </a>
-          </div>
-
-          <table class="register-table">
-            <thead>
-              <tr>
-                <th>
-                  <span data-lang="ru">Программа</span>
-                  <span data-lang="en" hidden>App</span>
-                </th>
-                <th>
-                  <span data-lang="ru">Версия</span>
-                  <span data-lang="en" hidden>Ver</span>
-                </th>
-                <th style="text-align:right;">
-                  <span data-lang="ru">Скачивания</span>
-                  <span data-lang="en" hidden>Downloads</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody id="register-tbody">
-              <tr data-repo="Simpltask-Releases" data-downloads="1692">
-                <td><a href="./simpltask/">Simpltask</a></td>
-                <td class="register-ver">0.5.3</td>
-                <td class="register-dl" data-dl-short>1 692</td>
-              </tr>
-              <tr data-repo="SimplNote-Releases" data-downloads="880">
-                <td><a href="./simplnote/">SimplNote</a></td>
-                <td class="register-ver">1.1.0</td>
-                <td class="register-dl" data-dl-short>880</td>
-              </tr>
-              <tr data-repo="SimplPlayer-Releases" data-downloads="841">
-                <td><a href="./simplplayer/">SimplPlayer</a></td>
-                <td class="register-ver">1.1.0</td>
-                <td class="register-dl" data-dl-short>841</td>
-              </tr>
-              <tr data-repo="Pidjmail-Releases" data-downloads="153">
-                <td><a href="./pidjmail/">Pidjmail</a></td>
-                <td class="register-ver">0.6.2</td>
-                <td class="register-dl" data-dl-short>153</td>
-              </tr>
-              <tr data-repo="Wave" data-downloads="10">
-                <td><a href="./wave/">Wave</a></td>
-                <td class="register-ver">1.2.0</td>
-                <td class="register-dl" data-dl-short>10</td>
-              </tr>
-              <tr data-repo="SimplClip-Releases" data-downloads="6">
-                <td><a href="./simplclip/">SimplClip</a></td>
-                <td class="register-ver">0.1.0</td>
-                <td class="register-dl" data-dl-short>6</td>
-              </tr>
-              <tr data-repo="SimplPass-Releases" data-downloads="3">
-                <td><a href="./simplpass/">SimplPass</a></td>
-                <td class="register-ver">1.0.1</td>
-                <td class="register-dl" data-dl-short>3</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Column 2: All 5 Flagships (Simpltask, Pidjmail, SimplPlayer, Wave, SimplNote) -->
-      <div class="spread-col spread-col--flagships">
-        <div class="col-bar">
-          <span data-lang="ru">Основные приложения</span>
-          <span data-lang="en" hidden>Flagship applications</span>
-          <span class="col-bar-meta">Windows 10/11 · x64</span>
-        </div>
-
-        <div class="flagship-stack">
-          <!-- Pidjmail -->
-          <article class="coupon" data-repo="Pidjmail-Releases" data-downloads="153">
-            <div class="coupon-head">
-              <span>
-                <span data-lang="ru">Почта и календарь</span>
-                <span data-lang="en" hidden>Mail &amp; calendar</span>
-              </span>
-              <span class="coupon-head-right">
-                <span class="coupon-dl-inline" data-dl-label>153 скачивания</span>
-                <span class="coupon-ver-tag">v0.6.2</span>
-              </span>
-            </div>
-            <div class="coupon-body">
-              <div class="coupon-info">
-                <div class="coupon-title-row">
-                  <img class="coupon-icon" src="./assets/pidjmail-logo.webp" alt="Pidjmail" width="28" height="28">
-                  <h2>Pidjmail</h2>
-                </div>
-                <p data-lang="ru">Несколько почтовых ящиков IMAP/SMTP, календарь, контакты и доски задач в одном спокойном окне.</p>
-                <p data-lang="en" hidden>Multiple IMAP/SMTP mailboxes, calendar, contacts, and task boards in one calm desktop window.</p>
-                <div class="coupon-links">
-                  <a class="button button-secondary button-compact" href="./pidjmail/">
-                    <span data-lang="ru">Подробнее</span>
-                    <span data-lang="en" hidden>Details</span>
-                    <span aria-hidden="true">→</span>
-                  </a>
-                  <a class="button button-primary button-compact" href="https://github.com/AdamAnomatik/Pidjmail-Releases/releases/download/v0.6.2/Pidjmail-Setup-0.6.2-x64.exe">
-                    <span data-lang="ru">Скачать</span>
-                    <span data-lang="en" hidden>Download</span>
-                    <span aria-hidden="true">↓</span>
-                  </a>
-                </div>
-              </div>
-
-              <button class="coupon-shot-btn" type="button"
-                      data-preview-ru="./assets/pidjmail-preview.webp"
-                      data-preview-en="./assets/pidjmail-preview-en.webp"
-                      data-preview-title="Pidjmail 0.6.2"
-                      aria-label="Увеличить скриншот Pidjmail">
-                <img src="./assets/pidjmail-preview.webp" alt="Интерфейс Pidjmail с входящими письмами и вложениями" width="1460" height="940" data-lang="ru">
-                <img src="./assets/pidjmail-preview-en.webp" alt="Pidjmail interface in English with inbox and attachments" width="1460" height="940" data-lang="en" hidden>
-                <span class="coupon-shot-zoom" aria-hidden="true">
-                  <span data-lang="ru">Открыть</span>
-                  <span data-lang="en" hidden>Zoom</span>
-                </span>
-              </button>
-            </div>
-          </article>
-
-          <!-- Wave -->
-          <article class="coupon" data-repo="Wave" data-downloads="10">
-            <div class="coupon-head">
-              <span>
-                <span data-lang="ru">Звук и Bluetooth</span>
-                <span data-lang="en" hidden>Audio &amp; Bluetooth</span>
-              </span>
-              <span class="coupon-head-right">
-                <span class="coupon-dl-inline" data-dl-label>10 скачиваний</span>
-                <span class="coupon-ver-tag">v1.2.0</span>
-              </span>
-            </div>
-            <div class="coupon-body">
-              <div class="coupon-info">
-                <div class="coupon-title-row">
-                  <img class="coupon-icon" src="./assets/wave-logo.webp" alt="Wave" width="28" height="28">
-                  <h2>Wave</h2>
-                </div>
-                <p data-lang="ru">Переключайте звук между наушниками и колонками, меняйте громкость и подключайте Bluetooth с рабочего стола.</p>
-                <p data-lang="en" hidden>Switch between headphones and speakers, change volume, and connect Bluetooth devices from your desktop.</p>
-                <div class="coupon-links">
-                  <a class="button button-secondary button-compact" href="./wave/">
-                    <span data-lang="ru">Подробнее</span>
-                    <span data-lang="en" hidden>Details</span>
-                    <span aria-hidden="true">→</span>
-                  </a>
-                  <a class="button button-primary button-compact" href="https://github.com/AdamAnomatik/Wave/releases/download/v1.2.0/Wave.exe">
-                    <span>Wave.exe</span>
-                    <span aria-hidden="true">↓</span>
-                  </a>
-                </div>
-              </div>
-
-              <button class="coupon-shot-btn" type="button"
-                      data-preview-ru="./assets/wave-preview-ru.webp"
-                      data-preview-en="./assets/wave-preview-en.webp"
-                      data-preview-title="Wave 1.2.0"
-                      aria-label="Увеличить скриншот Wave">
-                <img src="./assets/wave-preview-ru.webp" alt="Виджет Wave с вкладками Звук и Bluetooth" width="1568" height="1004" data-lang="ru">
-                <img src="./assets/wave-preview-en.webp" alt="Wave desktop widget with Sound and Bluetooth tabs" width="1568" height="1004" data-lang="en" hidden>
-                <span class="coupon-shot-zoom" aria-hidden="true">
-                  <span data-lang="ru">Открыть</span>
-                  <span data-lang="en" hidden>Zoom</span>
-                </span>
-              </button>
-            </div>
-          </article>
-
-          <!-- SimplPlayer -->
-          <article class="coupon" data-repo="SimplPlayer-Releases" data-downloads="841">
-            <div class="coupon-head">
-              <span>
-                <span data-lang="ru">Аудиоплеер</span>
-                <span data-lang="en" hidden>Music player</span>
-              </span>
-              <span class="coupon-head-right">
-                <span class="coupon-dl-inline" data-dl-label>841 скачивание</span>
-                <span class="coupon-ver-tag">v1.1.0</span>
-              </span>
-            </div>
-            <div class="coupon-body">
-              <div class="coupon-info">
-                <div class="coupon-title-row">
-                  <img class="coupon-icon" src="./assets/simplplayer-logo.webp" alt="SimplPlayer" width="28" height="28">
-                  <h2>SimplPlayer</h2>
-                </div>
-                <p data-lang="ru">Мини-плеер у панели задач с медиатекой, плейлистами, 10-полосным эквалайзером и интернет-радио.</p>
-                <p data-lang="en" hidden>Taskbar mini player with local library, playlists, 10-band equalizer, and internet radio.</p>
-                <div class="coupon-links">
-                  <a class="button button-secondary button-compact" href="./simplplayer/">
-                    <span data-lang="ru">Подробнее</span>
-                    <span data-lang="en" hidden>Details</span>
-                    <span aria-hidden="true">→</span>
-                  </a>
-                  <a class="button button-primary button-compact" href="https://github.com/AdamAnomatik/SimplPlayer-Releases/releases/download/v1.1.0/SimplPlayer-1.1.0-win-x64-setup.exe">
-                    <span data-lang="ru">Скачать</span>
-                    <span data-lang="en" hidden>Download</span>
-                    <span aria-hidden="true">↓</span>
-                  </a>
-                </div>
-              </div>
-
-              <button class="coupon-shot-btn coupon-shot-btn--dark" type="button"
-                      data-preview-ru="./assets/simplplayer-preview.png"
-                      data-preview-en="./assets/simplplayer-preview.png"
-                      data-preview-title="SimplPlayer 1.1.0"
-                      aria-label="Увеличить скриншот SimplPlayer">
-                <img src="./assets/simplplayer-preview.png" alt="Окно медиатеки и мини-плеер SimplPlayer" width="1400" height="1140" loading="lazy">
-                <span class="coupon-shot-zoom" aria-hidden="true">
-                  <span data-lang="ru">Открыть</span>
-                  <span data-lang="en" hidden>Zoom</span>
-                </span>
-              </button>
-            </div>
-          </article>
-
-          <!-- Simpltask & SimplNote -->
-          <div class="flagship-pair">
-            <article class="coupon" data-repo="Simpltask-Releases" data-downloads="1692">
-              <div class="coupon-head">
-                <span>
-                  <span data-lang="ru">Быстрый запуск</span>
-                  <span data-lang="en" hidden>Quick launcher</span>
-                </span>
-                <span class="coupon-head-right">
-                  <span class="coupon-dl-inline" data-dl-label>1 692 скачивания</span>
-                  <span class="coupon-ver-tag">v0.5.3</span>
-                </span>
-              </div>
-              <div class="coupon-body coupon-body--compact">
-                <div class="coupon-info">
-                  <div class="coupon-title-row">
-                    <img class="coupon-icon" src="./assets/simpltask-logo.webp" alt="Simpltask" width="28" height="28">
-                    <h2>Simpltask</h2>
-                  </div>
-                  <p data-lang="ru">Быстрый доступ к файлам, папкам и приложениям из компактной панели в трее.</p>
-                  <p data-lang="en" hidden>Quick access to files, folders, and Windows apps from a compact system-tray panel.</p>
-                  <div class="coupon-links">
-                    <a class="button button-secondary button-compact" href="./simpltask/">
-                      <span data-lang="ru">Подробнее</span>
-                      <span data-lang="en" hidden>Details</span>
-                      <span aria-hidden="true">→</span>
-                    </a>
-                    <a class="button button-primary button-compact" href="https://github.com/AdamAnomatik/Simpltask-Releases/releases/download/v0.5.3/Simpltask-Setup-0.5.3.exe">
-                      <span data-lang="ru">Скачать</span>
-                      <span data-lang="en" hidden>Download</span>
-                      <span aria-hidden="true">↓</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <article class="coupon" data-repo="SimplNote-Releases" data-downloads="880">
-              <div class="coupon-head">
-                <span>
-                  <span data-lang="ru">Заметки и стикеры</span>
-                  <span data-lang="en" hidden>Sticky notes</span>
-                </span>
-                <span class="coupon-head-right">
-                  <span class="coupon-dl-inline" data-dl-label>880 скачиваний</span>
-                  <span class="coupon-ver-tag">v1.1.0</span>
-                </span>
-              </div>
-              <div class="coupon-body coupon-body--compact">
-                <div class="coupon-info">
-                  <div class="coupon-title-row">
-                    <img class="coupon-icon" src="./assets/simplnote-logo.webp" alt="SimplNote" width="28" height="28">
-                    <h2>SimplNote</h2>
-                  </div>
-                  <p data-lang="ru">Дневные стикеры, быстрая запись, умные даты и напоминания с локальным хранением.</p>
-                  <p data-lang="en" hidden>Daily sticky notes, quick capture, smart dates, and reminders stored locally.</p>
-                  <div class="coupon-links">
-                    <a class="button button-secondary button-compact" href="./simplnote/">
-                      <span data-lang="ru">Подробнее</span>
-                      <span data-lang="en" hidden>Details</span>
-                      <span aria-hidden="true">→</span>
-                    </a>
-                    <a class="button button-primary button-compact" href="https://github.com/AdamAnomatik/SimplNote-Releases/releases/download/v1.1.0/SimplNote-1.1.0-win-x64-setup.exe">
-                      <span data-lang="ru">Скачать</span>
-                      <span data-lang="en" hidden>Download</span>
-                      <span aria-hidden="true">↓</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-
-      <!-- Column 3: Splash Video + Clean Studio Summary -->
-      <div class="spread-col spread-col--media">
         <div class="video-bay">
           <div class="video-bay-frame">
             <video muted autoplay loop playsinline preload="metadata"
@@ -409,433 +118,449 @@
             <span>Windows 10 / 11 · x64</span>
           </div>
         </div>
-
-        <aside class="studio-summary" aria-label="Сводка EmDiSoftware">
-          <div class="summary-stats">
-            <div class="summary-stat">
-              <span class="summary-stat-value">9</span>
-              <span class="summary-stat-label" data-lang="ru">приложений в каталоге</span>
-              <span class="summary-stat-label" data-lang="en" hidden>apps in catalog</span>
-            </div>
-            <div class="summary-stat">
-              <span class="summary-stat-value" id="total-downloads">3 585</span>
-              <span class="summary-stat-label" data-lang="ru">скачиваний на GitHub</span>
-              <span class="summary-stat-label" data-lang="en" hidden>GitHub downloads</span>
-            </div>
-          </div>
-
-          <div class="summary-facts">
-            <div>
-              <span class="summary-fact-label" data-lang="ru">Хранение данных</span>
-              <span class="summary-fact-label" data-lang="en" hidden>Data storage</span>
-              <span class="summary-fact-val" data-lang="ru">Локально на ПК</span>
-              <span class="summary-fact-val" data-lang="en" hidden>Local on PC</span>
-            </div>
-            <div>
-              <span class="summary-fact-label" data-lang="ru">Учётная запись</span>
-              <span class="summary-fact-label" data-lang="en" hidden>Account</span>
-              <span class="summary-fact-val" data-lang="ru">Не требуется</span>
-              <span class="summary-fact-val" data-lang="en" hidden>Not required</span>
-            </div>
-            <div>
-              <span class="summary-fact-label" data-lang="ru">Сборки</span>
-              <span class="summary-fact-label" data-lang="en" hidden>Releases</span>
-              <span class="summary-fact-val">GitHub Releases</span>
-            </div>
-            <div>
-              <span class="summary-fact-label" data-lang="ru">Языки</span>
-              <span class="summary-fact-label" data-lang="en" hidden>Languages</span>
-              <span class="summary-fact-val">Русский, English</span>
-            </div>
-          </div>
-        </aside>
       </div>
     </section>
 
-    <!-- FULL CATALOG (SORTED DESCENDING BY GITHUB DOWNLOADS) -->
-    <section class="catalog-section" id="apps" aria-labelledby="catalog-title">
-      <div class="section-bar">
-        <h2 id="catalog-title">
-          <span data-lang="ru">Каталог приложений</span>
-          <span data-lang="en" hidden>Application catalog</span>
-        </h2>
+    <!-- 5 FLAGSHIPS WITH VARIED EDITORIAL SCALE -->
+    <section class="flagships-section" id="flagships" aria-labelledby="flagships-title">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="flagships-title">
+            <span data-lang="ru">Основные приложения</span>
+            <span data-lang="en" hidden>Featured apps</span>
+          </h2>
+          <span class="section-head-meta" data-lang="ru">Simpltask, Pidjmail, SimplPlayer, Wave и SimplNote</span>
+          <span class="section-head-meta" data-lang="en" hidden>Simpltask, Pidjmail, SimplPlayer, Wave, and SimplNote</span>
+        </div>
 
-        <div class="filter-tabs" role="group" aria-label="Фильтр приложений">
-          <button class="filter-tab" type="button" data-filter="all" aria-pressed="true">
-            <span data-lang="ru">Все</span>
-            <span data-lang="en" hidden>All</span>
-            <span class="filter-tab-count">9</span>
+        <!-- 1. Wide Lead Spread: Pidjmail -->
+        <article class="lead-feature" data-repo="Pidjmail-Releases" data-downloads="152">
+          <div>
+            <div class="lead-feature-top">
+              <img src="./assets/pidjmail-logo.webp" alt="Pidjmail" width="36" height="36">
+              <h3>Pidjmail</h3>
+              <span class="stamp stamp--early">
+                <span data-lang="ru">Ранняя версия</span>
+                <span data-lang="en" hidden>Early release</span>
+              </span>
+            </div>
+
+            <div class="lead-feature-meta">
+              <span>v0.6.2</span>
+              <span>·</span>
+              <span data-dl-label>152 скачивания</span>
+            </div>
+
+            <p class="lead-feature-desc" data-lang="ru">
+              Почта, календарь, контакты и доски задач в одном окне. Работает с Яндекс, Mail.ru и Gmail напрямую по IMAP/SMTP, без собственной учётной записи. Вложения PDF, Word и Excel открываются прямо внутри программы.
+            </p>
+            <p class="lead-feature-desc" data-lang="en" hidden>
+              Mail, calendar, contacts, and task boards in one desktop window. Connects directly to your IMAP/SMTP mailboxes without a Pidjmail account and previews PDF, Word, and Excel files inside the app.
+            </p>
+
+            <div class="lead-feature-actions">
+              <a class="button button-primary button-compact" href="https://github.com/AdamAnomatik/Pidjmail-Releases/releases/download/v0.6.2/Pidjmail-Setup-0.6.2-x64.exe">
+                <span data-lang="ru">Скачать установщик</span>
+                <span data-lang="en" hidden>Download installer</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a class="text-link" href="./pidjmail/">
+                <span data-lang="ru">Страница программы →</span>
+                <span data-lang="en" hidden>App details →</span>
+              </a>
+            </div>
+          </div>
+
+          <button class="shot-btn shot-btn--lead" type="button"
+                  data-preview-ru="./assets/pidjmail-preview.webp"
+                  data-preview-en="./assets/pidjmail-preview-en.webp"
+                  data-preview-title="Pidjmail 0.6.2"
+                  aria-label="Увеличить скриншот Pidjmail">
+            <img src="./assets/pidjmail-preview.webp" alt="Окно Pidjmail с входящими письмами и вложениями" width="1460" height="940" data-lang="ru">
+            <img src="./assets/pidjmail-preview-en.webp" alt="Pidjmail window in English with inbox and attachments" width="1460" height="940" data-lang="en" hidden>
+            <span class="shot-zoom-hint" aria-hidden="true">
+              <span data-lang="ru">Увеличить</span>
+              <span data-lang="en" hidden>Zoom</span>
+            </span>
           </button>
-          <button class="filter-tab" type="button" data-filter="available" aria-pressed="false">
-            <span data-lang="ru">Доступные</span>
-            <span data-lang="en" hidden>Available</span>
-            <span class="filter-tab-count">7</span>
-          </button>
-          <button class="filter-tab" type="button" data-filter="dev" aria-pressed="false">
-            <span data-lang="ru">В разработке</span>
-            <span data-lang="en" hidden>In dev</span>
-            <span class="filter-tab-count">2</span>
-          </button>
+        </article>
+
+        <!-- 2. Asymmetric Visual Duo: Wave + SimplPlayer -->
+        <div class="visual-duo">
+          <article class="visual-item" data-repo="Wave" data-downloads="10">
+            <div>
+              <div class="visual-item-head">
+                <div class="visual-item-brand">
+                  <img src="./assets/wave-logo.webp" alt="Wave" width="30" height="30">
+                  <h3>Wave</h3>
+                </div>
+                <span class="visual-item-spec">v1.2.0 · <span data-dl-label>10 скачиваний</span></span>
+              </div>
+              <p class="visual-item-desc" data-lang="ru" style="margin-top:10px;">
+                Небольшой виджет на рабочий стол: переключение между наушниками и колонками, громкость и подключение Bluetooth в один клик. Один файл, без установки.
+              </p>
+              <p class="visual-item-desc" data-lang="en" hidden style="margin-top:10px;">
+                A small desktop widget for switching between headphones and speakers, adjusting volume, and reconnecting Bluetooth devices in one click. Single portable exe.
+              </p>
+            </div>
+
+            <button class="shot-btn shot-btn--duo" type="button"
+                    data-preview-ru="./assets/wave-preview-ru.webp"
+                    data-preview-en="./assets/wave-preview-en.webp"
+                    data-preview-title="Wave 1.2.0"
+                    aria-label="Увеличить скриншот Wave">
+              <img src="./assets/wave-preview-ru.webp" alt="Виджет Wave с вкладками Звук и Bluetooth" width="1568" height="1004" data-lang="ru">
+              <img src="./assets/wave-preview-en.webp" alt="Wave widget with Sound and Bluetooth tabs" width="1568" height="1004" data-lang="en" hidden>
+              <span class="shot-zoom-hint" aria-hidden="true">
+                <span data-lang="ru">Увеличить</span>
+                <span data-lang="en" hidden>Zoom</span>
+              </span>
+            </button>
+
+            <div class="visual-item-foot">
+              <a class="button button-secondary button-compact" href="https://github.com/AdamAnomatik/Wave/releases/download/v1.2.0/Wave.exe">
+                <span>Wave.exe</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a class="text-link" href="./wave/">
+                <span data-lang="ru">Подробнее →</span>
+                <span data-lang="en" hidden>Details →</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="visual-item" data-repo="SimplPlayer-Releases" data-downloads="841">
+            <div>
+              <div class="visual-item-head">
+                <div class="visual-item-brand">
+                  <img src="./assets/simplplayer-logo.webp" alt="SimplPlayer" width="30" height="30">
+                  <h3>SimplPlayer</h3>
+                </div>
+                <span class="visual-item-spec">v1.1.0 · <span data-dl-label>841 скачивание</span></span>
+              </div>
+              <p class="visual-item-desc" data-lang="ru" style="margin-top:10px;">
+                Музыкальный плеер для локальных папок и онлайн-радио. Живёт в трее, открывается компактной полосой у панели задач, умеет эквалайзер и кроссфейд.
+              </p>
+              <p class="visual-item-desc" data-lang="en" hidden style="margin-top:10px;">
+                A tray music player for local folders and online radio stations. Pops up as a compact bar near the taskbar with a 10-band equalizer and crossfade.
+              </p>
+            </div>
+
+            <button class="shot-btn shot-btn--duo shot-btn--center" type="button"
+                    data-preview-ru="./assets/simplplayer-preview.png"
+                    data-preview-en="./assets/simplplayer-preview.png"
+                    data-preview-title="SimplPlayer 1.1.0"
+                    aria-label="Увеличить скриншот SimplPlayer">
+              <img src="./assets/simplplayer-preview.png" alt="Медиатека и мини-плеер SimplPlayer" width="1400" height="1140" loading="lazy">
+              <span class="shot-zoom-hint" aria-hidden="true">
+                <span data-lang="ru">Увеличить</span>
+                <span data-lang="en" hidden>Zoom</span>
+              </span>
+            </button>
+
+            <div class="visual-item-foot">
+              <a class="button button-secondary button-compact" href="https://github.com/AdamAnomatik/SimplPlayer-Releases/releases/download/v1.1.0/SimplPlayer-1.1.0-win-x64-setup.exe">
+                <span data-lang="ru">Скачать</span>
+                <span data-lang="en" hidden>Download</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a class="text-link" href="./simplplayer/">
+                <span data-lang="ru">Подробнее →</span>
+                <span data-lang="en" hidden>Details →</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- 3. Compact Utility Strip: Simpltask & SimplNote -->
+        <div class="utility-duo">
+          <article class="utility-strip-item" data-repo="Simpltask-Releases" data-downloads="1692">
+            <div class="utility-strip-main">
+              <img src="./assets/simpltask-logo.webp" alt="Simpltask" width="42" height="42">
+              <div>
+                <h3>Simpltask <span class="utility-strip-ver">v0.5.3</span></h3>
+                <p data-lang="ru">Панель в трее для быстрого открытия нужных файлов, папок и программ. Два маленьких окна: Launcher запускает, Manager редактирует список.</p>
+                <p data-lang="en" hidden>A system-tray panel for opening work files, folders, and apps fast. Launcher opens items; Manager edits your list.</p>
+                <span class="utility-strip-dl" data-dl-label>1 692 скачивания</span>
+              </div>
+            </div>
+            <div class="utility-strip-actions">
+              <a class="button button-secondary button-compact" href="https://github.com/AdamAnomatik/Simpltask-Releases/releases/download/v0.5.3/Simpltask-Setup-0.5.3.exe">
+                <span data-lang="ru">Скачать ↓</span>
+                <span data-lang="en" hidden>Download ↓</span>
+              </a>
+              <a class="text-link" href="./simpltask/">
+                <span data-lang="ru">Подробнее →</span>
+                <span data-lang="en" hidden>Details →</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="utility-strip-item" data-repo="SimplNote-Releases" data-downloads="880">
+            <div class="utility-strip-main">
+              <img src="./assets/simplnote-logo.webp" alt="SimplNote" width="42" height="42">
+              <div>
+                <h3>SimplNote <span class="utility-strip-ver">v1.1.0</span></h3>
+                <p data-lang="ru">Стикеры по дням, быстрое окно записи с распознаванием дат в тексте и ненавязчивые напоминания о незавершённых делах.</p>
+                <p data-lang="en" hidden>Daily sticky notes, quick capture that reads dates right from your note text, and simple reminders for unfinished tasks.</p>
+                <span class="utility-strip-dl" data-dl-label>880 скачиваний</span>
+              </div>
+            </div>
+            <div class="utility-strip-actions">
+              <a class="button button-secondary button-compact" href="https://github.com/AdamAnomatik/SimplNote-Releases/releases/download/v1.1.0/SimplNote-1.1.0-win-x64-setup.exe">
+                <span data-lang="ru">Скачать ↓</span>
+                <span data-lang="en" hidden>Download ↓</span>
+              </a>
+              <a class="text-link" href="./simplnote/">
+                <span data-lang="ru">Подробнее →</span>
+                <span data-lang="en" hidden>Details →</span>
+              </a>
+            </div>
+          </article>
         </div>
       </div>
+    </section>
 
-      <div class="catalog-grid" id="catalog-grid">
-        <!-- Simpltask (1692) -->
-        <article class="app-coupon" data-status="available" data-repo="Simpltask-Releases" data-downloads="1692">
-          <div class="app-coupon-head">
-            <span>
-              <span data-lang="ru">Быстрый запуск</span>
-              <span data-lang="en" hidden>Quick launcher</span>
-            </span>
-            <span class="app-coupon-ver">v0.5.3</span>
-          </div>
-          <div class="app-coupon-body">
-            <div class="app-coupon-top">
-              <div class="app-logo-badge app-logo-badge--full">
-                <img src="./assets/simpltask-logo.webp" alt="Simpltask" width="44" height="44">
-              </div>
-              <div class="app-coupon-heading">
-                <h3>Simpltask</h3>
-                <span class="stamp stamp--available">
-                  <span data-lang="ru">Доступно</span>
-                  <span data-lang="en" hidden>Available</span>
-                </span>
-              </div>
-            </div>
-            <p class="app-coupon-desc" data-lang="ru">Быстрый доступ к файлам, папкам и приложениям Windows из компактной панели в трее.</p>
-            <p class="app-coupon-desc" data-lang="en" hidden>Quick access to Windows files, folders, and applications from a compact system-tray panel.</p>
-          </div>
-          <div class="app-coupon-foot">
-            <span class="app-downloads">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
-              </svg>
-              <span data-dl-full><strong>1 692</strong> скачивания</span>
-            </span>
-            <a class="button button-secondary button-compact" href="./simpltask/">
-              <span data-lang="ru">Открыть</span>
-              <span data-lang="en" hidden>Open</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-        </article>
+    <!-- FULL CATALOG: COMPACT DIRECTORY SORTED BY GITHUB DOWNLOADS DESC -->
+    <section class="catalog-section" id="apps" aria-labelledby="catalog-title">
+      <div class="shell">
+        <div class="section-bar">
+          <h2 id="catalog-title">
+            <span data-lang="ru">Все приложения по скачиваниям</span>
+            <span data-lang="en" hidden>All apps by downloads</span>
+          </h2>
 
-        <!-- SimplNote (880) -->
-        <article class="app-coupon" data-status="available" data-repo="SimplNote-Releases" data-downloads="880">
-          <div class="app-coupon-head">
-            <span>
-              <span data-lang="ru">Заметки и стикеры</span>
-              <span data-lang="en" hidden>Sticky notes</span>
-            </span>
-            <span class="app-coupon-ver">v1.1.0</span>
-          </div>
-          <div class="app-coupon-body">
-            <div class="app-coupon-top">
-              <div class="app-logo-badge app-logo-badge--full">
-                <img src="./assets/simplnote-logo.webp" alt="SimplNote" width="44" height="44">
-              </div>
-              <div class="app-coupon-heading">
-                <h3>SimplNote</h3>
-                <span class="stamp stamp--available">
-                  <span data-lang="ru">Доступно</span>
-                  <span data-lang="en" hidden>Available</span>
-                </span>
-              </div>
-            </div>
-            <p class="app-coupon-desc" data-lang="ru">Локальные дневные стикеры, быстрые записи, умные даты и напоминания для Windows.</p>
-            <p class="app-coupon-desc" data-lang="en" hidden>Local daily sticky notes, quick capture, smart dates, and reminders for Windows.</p>
-          </div>
-          <div class="app-coupon-foot">
-            <span class="app-downloads">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
-              </svg>
-              <span data-dl-full><strong>880</strong> скачиваний</span>
-            </span>
-            <a class="button button-secondary button-compact" href="./simplnote/">
-              <span data-lang="ru">Открыть</span>
-              <span data-lang="en" hidden>Open</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- SimplPlayer (841) -->
-        <article class="app-coupon" data-status="available" data-repo="SimplPlayer-Releases" data-downloads="841">
-          <div class="app-coupon-head">
-            <span>
-              <span data-lang="ru">Аудиоплеер</span>
-              <span data-lang="en" hidden>Music player</span>
-            </span>
-            <span class="app-coupon-ver">v1.1.0</span>
-          </div>
-          <div class="app-coupon-body">
-            <div class="app-coupon-top">
-              <div class="app-logo-badge">
-                <img src="./assets/simplplayer-logo.webp" alt="SimplPlayer" width="38" height="38">
-              </div>
-              <div class="app-coupon-heading">
-                <h3>SimplPlayer</h3>
-                <span class="stamp stamp--available">
-                  <span data-lang="ru">Доступно</span>
-                  <span data-lang="en" hidden>Available</span>
-                </span>
-              </div>
-            </div>
-            <p class="app-coupon-desc" data-lang="ru">Компактный мини-плеер для Windows с медиатекой, плейлистами, очередью и интернет-радио.</p>
-            <p class="app-coupon-desc" data-lang="en" hidden>A compact mini player for Windows with a media library, playlists, playback queue, and internet radio.</p>
-          </div>
-          <div class="app-coupon-foot">
-            <span class="app-downloads">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
-              </svg>
-              <span data-dl-full><strong>841</strong> скачивание</span>
-            </span>
-            <a class="button button-secondary button-compact" href="./simplplayer/">
-              <span data-lang="ru">Открыть</span>
-              <span data-lang="en" hidden>Open</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- Pidjmail (153) -->
-        <article class="app-coupon" data-status="available" data-repo="Pidjmail-Releases" data-downloads="153">
-          <div class="app-coupon-head">
-            <span>
-              <span data-lang="ru">Почта и календарь</span>
-              <span data-lang="en" hidden>Mail &amp; calendar</span>
-            </span>
-            <span class="app-coupon-ver">v0.6.2</span>
-          </div>
-          <div class="app-coupon-body">
-            <div class="app-coupon-top">
-              <div class="app-logo-badge">
-                <img src="./assets/pidjmail-logo.webp" alt="Pidjmail" width="38" height="38">
-              </div>
-              <div class="app-coupon-heading">
-                <h3>Pidjmail</h3>
-                <span class="stamp stamp--early">
-                  <span data-lang="ru">Ранняя версия</span>
-                  <span data-lang="en" hidden>Early release</span>
-                </span>
-              </div>
-            </div>
-            <p class="app-coupon-desc" data-lang="ru">Pidjmail 0.6.2 быстрее обрабатывает большие ящики и расходует меньше памяти при просмотре писем и вложений.</p>
-            <p class="app-coupon-desc" data-lang="en" hidden>Pidjmail 0.6.2 is faster with large mailboxes and uses less memory when browsing mail and opening attachments.</p>
-          </div>
-          <div class="app-coupon-foot">
-            <span class="app-downloads">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
-              </svg>
-              <span data-dl-full><strong>153</strong> скачивания</span>
-            </span>
-            <a class="button button-secondary button-compact" href="./pidjmail/">
-              <span data-lang="ru">Открыть</span>
-              <span data-lang="en" hidden>Open</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- Wave (10) -->
-        <article class="app-coupon" data-status="available" data-repo="Wave" data-downloads="10">
-          <div class="app-coupon-head">
-            <span>
-              <span data-lang="ru">Звук и Bluetooth</span>
-              <span data-lang="en" hidden>Audio &amp; Bluetooth</span>
-            </span>
-            <span class="app-coupon-ver">v1.2.0</span>
-          </div>
-          <div class="app-coupon-body">
-            <div class="app-coupon-top">
-              <div class="app-logo-badge">
-                <img src="./assets/wave-logo.webp" alt="Wave" width="38" height="38">
-              </div>
-              <div class="app-coupon-heading">
-                <h3>Wave</h3>
-                <span class="stamp stamp--available">
-                  <span data-lang="ru">Доступно</span>
-                  <span data-lang="en" hidden>Available</span>
-                </span>
-              </div>
-            </div>
-            <p class="app-coupon-desc" data-lang="ru">Переключайте звук между наушниками и колонками и подключайте Bluetooth-устройства прямо с рабочего стола.</p>
-            <p class="app-coupon-desc" data-lang="en" hidden>Switch between headphones and speakers and connect Bluetooth devices from your desktop.</p>
-          </div>
-          <div class="app-coupon-foot">
-            <span class="app-downloads">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
-              </svg>
-              <span data-dl-full><strong>10</strong> скачиваний</span>
-            </span>
-            <a class="button button-secondary button-compact" href="./wave/">
-              <span data-lang="ru">Открыть</span>
-              <span data-lang="en" hidden>Open</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- SimplClip (6) -->
-        <article class="app-coupon" data-status="available" data-repo="SimplClip-Releases" data-downloads="6">
-          <div class="app-coupon-head">
-            <span>
-              <span data-lang="ru">Буфер обмена</span>
-              <span data-lang="en" hidden>Clipboard history</span>
-            </span>
-            <span class="app-coupon-ver">v0.1.0 Alpha</span>
-          </div>
-          <div class="app-coupon-body">
-            <div class="app-coupon-top">
-              <div class="app-logo-badge app-logo-badge--full">
-                <img src="./assets/simplclip-logo.webp" alt="SimplClip" width="44" height="44">
-              </div>
-              <div class="app-coupon-heading">
-                <h3>SimplClip</h3>
-                <span class="stamp stamp--early">
-                  <span data-lang="ru">Alpha доступна</span>
-                  <span data-lang="en" hidden>Alpha available</span>
-                </span>
-              </div>
-            </div>
-            <p class="app-coupon-desc" data-lang="ru">Быстрая локальная история буфера обмена для Windows: текст, ссылки, изображения и файлы. Версия 0.1.0 Alpha.</p>
-            <p class="app-coupon-desc" data-lang="en" hidden>Fast, local clipboard history for Windows: text, links, images and files. Version 0.1.0 Alpha.</p>
-          </div>
-          <div class="app-coupon-foot">
-            <span class="app-downloads">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
-              </svg>
-              <span data-dl-full><strong>6</strong> скачиваний</span>
-            </span>
-            <a class="button button-secondary button-compact" href="./simplclip/">
-              <span data-lang="ru">Подробнее</span>
-              <span data-lang="en" hidden>Learn more</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- SimplPass (3) -->
-        <article class="app-coupon" data-status="available" data-repo="SimplPass-Releases" data-downloads="3">
-          <div class="app-coupon-head">
-            <span>
-              <span data-lang="ru">Шифрование папок</span>
-              <span data-lang="en" hidden>Folder encryption</span>
-            </span>
-            <span class="app-coupon-ver">v1.0.1</span>
-          </div>
-          <div class="app-coupon-body">
-            <div class="app-coupon-top">
-              <div class="app-logo-badge">
-                <img src="./assets/simplpass-logo.webp" alt="SimplPass" width="38" height="38">
-              </div>
-              <div class="app-coupon-heading">
-                <h3>SimplPass</h3>
-                <span class="stamp stamp--available">
-                  <span data-lang="ru">Доступно</span>
-                  <span data-lang="en" hidden>Available</span>
-                </span>
-              </div>
-            </div>
-            <p class="app-coupon-desc" data-lang="ru">Защита папок паролем: имена файлов видны в Проводнике, содержимое зашифровано AES-256-GCM.</p>
-            <p class="app-coupon-desc" data-lang="en" hidden>Password-protected folders: file names stay visible in File Explorer while contents are encrypted with AES-256-GCM.</p>
-          </div>
-          <div class="app-coupon-foot">
-            <span class="app-downloads">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
-              </svg>
-              <span data-dl-full><strong>3</strong> скачивания</span>
-            </span>
-            <a class="button button-secondary button-compact" href="./simplpass/">
-              <span data-lang="ru">Открыть</span>
-              <span data-lang="en" hidden>Open</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- SimplPage (dev) -->
-        <article class="app-coupon" data-status="dev" data-downloads="-1">
-          <div class="app-coupon-head">
-            <span>
+          <div class="filter-tabs" role="group" aria-label="Фильтр приложений">
+            <button class="filter-tab" type="button" data-filter="all" aria-pressed="true">
+              <span data-lang="ru">Все</span>
+              <span data-lang="en" hidden>All</span>
+              <span class="filter-tab-count">9</span>
+            </button>
+            <button class="filter-tab" type="button" data-filter="available" aria-pressed="false">
+              <span data-lang="ru">Доступные</span>
+              <span data-lang="en" hidden>Available</span>
+              <span class="filter-tab-count">7</span>
+            </button>
+            <button class="filter-tab" type="button" data-filter="dev" aria-pressed="false">
               <span data-lang="ru">В разработке</span>
-              <span data-lang="en" hidden>In development</span>
-            </span>
-            <span class="app-coupon-ver">Windows</span>
+              <span data-lang="en" hidden>In dev</span>
+              <span class="filter-tab-count">2</span>
+            </button>
           </div>
-          <div class="app-coupon-body">
-            <div class="app-coupon-top">
-              <div class="app-logo-badge">
-                <img src="./assets/simplpage-logo.webp" alt="SimplPage" width="38" height="38">
-              </div>
-              <div class="app-coupon-heading">
-                <h3>SimplPage</h3>
-                <span class="stamp stamp--dev">
-                  <span data-lang="ru">В разработке</span>
-                  <span data-lang="en" hidden>In development</span>
-                </span>
-              </div>
-            </div>
-            <p class="app-coupon-desc" data-lang="ru">Подробности появятся позже. Публичный релиз пока не опубликован.</p>
-            <p class="app-coupon-desc" data-lang="en" hidden>More details will be available later. No public release has been published yet.</p>
-          </div>
-          <div class="app-coupon-foot">
-            <span class="app-coupon-unavailable">
-              <span data-lang="ru">Релиз готовится</span>
-              <span data-lang="en" hidden>In progress</span>
-            </span>
-            <a class="button button-secondary button-compact" href="./simplpage/">
-              <span data-lang="ru">Открыть</span>
-              <span data-lang="en" hidden>Open</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-        </article>
+        </div>
 
-        <!-- SimplDisk (dev) -->
-        <article class="app-coupon" data-status="dev" data-downloads="-2">
-          <div class="app-coupon-head">
-            <span>
-              <span data-lang="ru">Анализ диска</span>
-              <span data-lang="en" hidden>Disk usage</span>
-            </span>
-            <span class="app-coupon-ver">Windows</span>
-          </div>
-          <div class="app-coupon-body">
-            <div class="app-coupon-top">
-              <div class="app-logo-badge">
-                <img src="./assets/simpldisk-logo.webp" alt="SimplDisk" width="38" height="38">
-              </div>
-              <div class="app-coupon-heading">
-                <h3>SimplDisk</h3>
+        <div class="catalog-list" id="catalog-grid">
+          <article class="catalog-row" data-status="available" data-repo="Simpltask-Releases" data-downloads="1692">
+            <div class="catalog-row-icon"><img src="./assets/simpltask-logo.webp" alt="Simpltask" width="30" height="30"></div>
+            <div class="catalog-row-name">
+              <h3>Simpltask</h3>
+              <span class="catalog-row-cat" data-lang="ru">Быстрый запуск</span>
+              <span class="catalog-row-cat" data-lang="en" hidden>Quick launcher</span>
+            </div>
+            <p class="catalog-row-desc" data-lang="ru">Открывает рабочие файлы, папки и программы прямо из системного трея.</p>
+            <p class="catalog-row-desc" data-lang="en" hidden>Opens pinned files, folders, and apps straight from the system tray.</p>
+            <div class="catalog-row-stats">
+              <span class="catalog-row-dl" data-dl-full><strong>1 692</strong> скачивания</span>
+              <span class="catalog-row-ver">v0.5.3</span>
+            </div>
+            <div class="catalog-row-action">
+              <a class="button button-secondary button-compact" href="./simpltask/">
+                <span data-lang="ru">Открыть</span>
+                <span data-lang="en" hidden>Open</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="catalog-row" data-status="available" data-repo="SimplNote-Releases" data-downloads="880">
+            <div class="catalog-row-icon"><img src="./assets/simplnote-logo.webp" alt="SimplNote" width="30" height="30"></div>
+            <div class="catalog-row-name">
+              <h3>SimplNote</h3>
+              <span class="catalog-row-cat" data-lang="ru">Заметки и стикеры</span>
+              <span class="catalog-row-cat" data-lang="en" hidden>Sticky notes</span>
+            </div>
+            <p class="catalog-row-desc" data-lang="ru">Дневные стикеры, быстрая запись с датами и напоминания.</p>
+            <p class="catalog-row-desc" data-lang="en" hidden>Daily sticky notes, smart-date quick capture, and task reminders.</p>
+            <div class="catalog-row-stats">
+              <span class="catalog-row-dl" data-dl-full><strong>880</strong> скачиваний</span>
+              <span class="catalog-row-ver">v1.1.0</span>
+            </div>
+            <div class="catalog-row-action">
+              <a class="button button-secondary button-compact" href="./simplnote/">
+                <span data-lang="ru">Открыть</span>
+                <span data-lang="en" hidden>Open</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="catalog-row" data-status="available" data-repo="SimplPlayer-Releases" data-downloads="841">
+            <div class="catalog-row-icon"><img src="./assets/simplplayer-logo.webp" alt="SimplPlayer" width="30" height="30"></div>
+            <div class="catalog-row-name">
+              <h3>SimplPlayer</h3>
+              <span class="catalog-row-cat" data-lang="ru">Аудиоплеер</span>
+              <span class="catalog-row-cat" data-lang="en" hidden>Music player</span>
+            </div>
+            <p class="catalog-row-desc" data-lang="ru">Мини-плеер у панели задач с локальной медиатекой, эквалайзером и интернет-радио.</p>
+            <p class="catalog-row-desc" data-lang="en" hidden>Taskbar mini player with local folders, equalizer, and internet radio.</p>
+            <div class="catalog-row-stats">
+              <span class="catalog-row-dl" data-dl-full><strong>841</strong> скачивание</span>
+              <span class="catalog-row-ver">v1.1.0</span>
+            </div>
+            <div class="catalog-row-action">
+              <a class="button button-secondary button-compact" href="./simplplayer/">
+                <span data-lang="ru">Открыть</span>
+                <span data-lang="en" hidden>Open</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="catalog-row" data-status="available" data-repo="Pidjmail-Releases" data-downloads="152">
+            <div class="catalog-row-icon"><img src="./assets/pidjmail-logo.webp" alt="Pidjmail" width="30" height="30"></div>
+            <div class="catalog-row-name">
+              <h3>
+                Pidjmail
+                <span class="stamp stamp--early">
+                  <span data-lang="ru">Ранняя</span>
+                  <span data-lang="en" hidden>Early</span>
+                </span>
+              </h3>
+              <span class="catalog-row-cat" data-lang="ru">Почта и календарь</span>
+              <span class="catalog-row-cat" data-lang="en" hidden>Mail &amp; calendar</span>
+            </div>
+            <p class="catalog-row-desc" data-lang="ru">Почтовый клиент для нескольких ящиков IMAP/SMTP с календарём, контактами и досками задач.</p>
+            <p class="catalog-row-desc" data-lang="en" hidden>Multi-account IMAP/SMTP mail client with calendar, contacts, and task boards.</p>
+            <div class="catalog-row-stats">
+              <span class="catalog-row-dl" data-dl-full><strong>152</strong> скачивания</span>
+              <span class="catalog-row-ver">v0.6.2</span>
+            </div>
+            <div class="catalog-row-action">
+              <a class="button button-secondary button-compact" href="./pidjmail/">
+                <span data-lang="ru">Открыть</span>
+                <span data-lang="en" hidden>Open</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="catalog-row" data-status="available" data-repo="Wave" data-downloads="10">
+            <div class="catalog-row-icon"><img src="./assets/wave-logo.webp" alt="Wave" width="30" height="30"></div>
+            <div class="catalog-row-name">
+              <h3>Wave</h3>
+              <span class="catalog-row-cat" data-lang="ru">Звук и Bluetooth</span>
+              <span class="catalog-row-cat" data-lang="en" hidden>Audio &amp; Bluetooth</span>
+            </div>
+            <p class="catalog-row-desc" data-lang="ru">Переключает аудиовыходы Windows и подключает Bluetooth-устройства с рабочего стола.</p>
+            <p class="catalog-row-desc" data-lang="en" hidden>Switches Windows audio outputs and connects Bluetooth devices from the desktop.</p>
+            <div class="catalog-row-stats">
+              <span class="catalog-row-dl" data-dl-full><strong>10</strong> скачиваний</span>
+              <span class="catalog-row-ver">v1.2.0</span>
+            </div>
+            <div class="catalog-row-action">
+              <a class="button button-secondary button-compact" href="./wave/">
+                <span data-lang="ru">Открыть</span>
+                <span data-lang="en" hidden>Open</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="catalog-row" data-status="available" data-repo="SimplClip-Releases" data-downloads="6">
+            <div class="catalog-row-icon"><img src="./assets/simplclip-logo.webp" alt="SimplClip" width="30" height="30"></div>
+            <div class="catalog-row-name">
+              <h3>
+                SimplClip
+                <span class="stamp stamp--early">Alpha</span>
+              </h3>
+              <span class="catalog-row-cat" data-lang="ru">Буфер обмена</span>
+              <span class="catalog-row-cat" data-lang="en" hidden>Clipboard history</span>
+            </div>
+            <p class="catalog-row-desc" data-lang="ru">Локальная история текста, ссылок, картинок и файлов с поиском и быстрой вставкой.</p>
+            <p class="catalog-row-desc" data-lang="en" hidden>Local history for copied text, links, images, and files with instant search.</p>
+            <div class="catalog-row-stats">
+              <span class="catalog-row-dl" data-dl-full><strong>6</strong> скачиваний</span>
+              <span class="catalog-row-ver">v0.1.0 Alpha</span>
+            </div>
+            <div class="catalog-row-action">
+              <a class="button button-secondary button-compact" href="./simplclip/">
+                <span data-lang="ru">Подробнее</span>
+                <span data-lang="en" hidden>Learn more</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="catalog-row" data-status="available" data-repo="SimplPass-Releases" data-downloads="3">
+            <div class="catalog-row-icon"><img src="./assets/simplpass-logo.webp" alt="SimplPass" width="30" height="30"></div>
+            <div class="catalog-row-name">
+              <h3>SimplPass</h3>
+              <span class="catalog-row-cat" data-lang="ru">Шифрование папок</span>
+              <span class="catalog-row-cat" data-lang="en" hidden>Folder encryption</span>
+            </div>
+            <p class="catalog-row-desc" data-lang="ru">Закрывает папки паролем прямо на месте: имена файлов видны, содержимое зашифровано AES-256-GCM.</p>
+            <p class="catalog-row-desc" data-lang="en" hidden>Password-protects folders in place: file names stay visible while contents use AES-256-GCM.</p>
+            <div class="catalog-row-stats">
+              <span class="catalog-row-dl" data-dl-full><strong>3</strong> скачивания</span>
+              <span class="catalog-row-ver">v1.0.1</span>
+            </div>
+            <div class="catalog-row-action">
+              <a class="button button-secondary button-compact" href="./simplpass/">
+                <span data-lang="ru">Открыть</span>
+                <span data-lang="en" hidden>Open</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="catalog-row" data-status="dev" data-downloads="-1">
+            <div class="catalog-row-icon"><img src="./assets/simplpage-logo.webp" alt="SimplPage" width="30" height="30"></div>
+            <div class="catalog-row-name">
+              <h3>
+                SimplPage
                 <span class="stamp stamp--dev">
                   <span data-lang="ru">В разработке</span>
-                  <span data-lang="en" hidden>In development</span>
+                  <span data-lang="en" hidden>In dev</span>
                 </span>
-              </div>
+              </h3>
+              <span class="catalog-row-cat">Windows</span>
             </div>
-            <p class="app-coupon-desc" data-lang="ru">Показывает, что занимает место на диске, с помощью наглядной карты данных и точного анализа фактически занятого пространства.</p>
-            <p class="app-coupon-desc" data-lang="en" hidden>Shows what is taking up disk space using a visual data map and accurate analysis of actual allocated storage.</p>
-          </div>
-          <div class="app-coupon-foot">
-            <span class="app-coupon-unavailable">
-              <span data-lang="ru">Скоро релиз</span>
-              <span data-lang="en" hidden>Coming soon</span>
-            </span>
-          </div>
-        </article>
+            <p class="catalog-row-desc" data-lang="ru">Подробности появятся позже. Публичной сборки пока нет.</p>
+            <p class="catalog-row-desc" data-lang="en" hidden>Details will follow later. No public build yet.</p>
+            <div class="catalog-row-stats">
+              <span class="catalog-row-ver">—</span>
+            </div>
+            <div class="catalog-row-action">
+              <a class="button button-secondary button-compact" href="./simplpage/">
+                <span data-lang="ru">Открыть</span>
+                <span data-lang="en" hidden>Open</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="catalog-row" data-status="dev" data-downloads="-2">
+            <div class="catalog-row-icon"><img src="./assets/simpldisk-logo.webp" alt="SimplDisk" width="30" height="30"></div>
+            <div class="catalog-row-name">
+              <h3>
+                SimplDisk
+                <span class="stamp stamp--dev">
+                  <span data-lang="ru">В разработке</span>
+                  <span data-lang="en" hidden>In dev</span>
+                </span>
+              </h3>
+              <span class="catalog-row-cat" data-lang="ru">Анализ диска</span>
+              <span class="catalog-row-cat" data-lang="en" hidden>Disk usage</span>
+            </div>
+            <p class="catalog-row-desc" data-lang="ru">Наглядная карта занятого пространства на диске и точный подсчёт фактического объёма файлов.</p>
+            <p class="catalog-row-desc" data-lang="en" hidden>Visual storage map showing what actually occupies disk space.</p>
+            <div class="catalog-row-stats">
+              <span class="catalog-row-ver">—</span>
+            </div>
+            <div class="catalog-row-action">
+              <span class="catalog-soon" data-lang="ru">Скоро</span>
+              <span class="catalog-soon" data-lang="en" hidden>Soon</span>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-inner">
+    <div class="shell footer-inner">
       <a class="brand" href="#top">
         <span class="brand-mark">
           <img src="./assets/emdisoftware-logo.webp" alt="EmDiSoftware" width="28" height="28">
@@ -844,6 +569,10 @@
       </a>
 
       <div class="footer-links">
+        <a href="#flagships">
+          <span data-lang="ru">Основные</span>
+          <span data-lang="en" hidden>Featured</span>
+        </a>
         <a href="#apps">
           <span data-lang="ru">Каталог</span>
           <span data-lang="en" hidden>Catalog</span>
@@ -869,24 +598,24 @@
         <span data-lang="en" hidden>Support development</span>
       </h2>
       <p class="support-dialog__description" data-lang="ru">
-        Приложения EmDiSoftware распространяются бесплатно. Если они оказались полезны, вы можете поддержать дальнейшую разработку.
+        Приложения EmDiSoftware бесплатны. Если они пригодились, можно поддержать дальнейшую разработку.
       </p>
       <p class="support-dialog__description" data-lang="en" hidden>
-        EmDiSoftware applications are free. If they are useful to you, you can support their continued development.
+        EmDiSoftware apps are free. If they are useful to you, you can support ongoing development.
       </p>
 
       <div class="donation-provider-stack">
         <div class="donation-provider">
-          <p class="donation-provider__title" data-lang="ru">Поддержать из России</p>
-          <p class="donation-provider__title" data-lang="en" hidden>Support from Russia</p>
+          <p class="donation-provider__title" data-lang="ru">Из России</p>
+          <p class="donation-provider__title" data-lang="en" hidden>From Russia</p>
           <p class="donation-provider__details">ЮMoney · 300 ₽</p>
           <a class="donation-button" href="https://yoomoney.ru/quickpay/fundraise/button?billNumber=1JLKAC78M6G.260815" target="_blank" rel="noopener noreferrer">
             <span data-lang="ru">Пожертвовать · 300 ₽</span>
             <span data-lang="en" hidden>Donate · 300 ₽</span>
             <span aria-hidden="true">↗</span>
           </a>
-          <p class="donation-provider__payment-note" data-lang="ru">Оплата откроется на стороне ЮMoney.</p>
-          <p class="donation-provider__payment-note" data-lang="en" hidden>Payment will open on the YooMoney side.</p>
+          <p class="donation-provider__payment-note" data-lang="ru">Оплата откроется на сайте ЮMoney.</p>
+          <p class="donation-provider__payment-note" data-lang="en" hidden>Payment opens on YooMoney.</p>
         </div>
 
         <div class="donation-provider donation-provider--intl">
@@ -904,12 +633,12 @@
         </div>
       </div>
 
-      <p class="support-dialog__note" data-lang="ru">Спасибо за поддержку независимой разработки.</p>
-      <p class="support-dialog__note" data-lang="en" hidden>Thank you for supporting independent development.</p>
+      <p class="support-dialog__note" data-lang="ru">Спасибо за поддержку.</p>
+      <p class="support-dialog__note" data-lang="en" hidden>Thank you for your support.</p>
     </div>
   </dialog>
 
-  <!-- Screenshot Inspection Lightbox -->
+  <!-- Screenshot Lightbox -->
   <dialog class="preview-dialog" id="preview-dialog" aria-labelledby="preview-dialog-title">
     <div class="dialog-head">
       <span id="preview-dialog-title">Preview</span>
@@ -920,6 +649,6 @@
     <div class="preview-dialog__body" id="preview-dialog-body"></div>
   </dialog>
 
-  <script src="./script-v7.js?v=15"></script>
+  <script src="./script-v7.js?v=16"></script>
 </body>
 </html>
