@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080e16">
+  <meta name="theme-color" content="#181b21">
   <meta name="color-scheme" content="dark">
   <title>Wave — EmDiSoftware</title>
   <meta name="description" content="Wave — виджет для Windows. Выбирайте звуковой выход, меняйте громкость и подключайте Bluetooth-устройства прямо с рабочего стола.">
   <link rel="canonical" href="https://adamanomatik.github.io/wave/">
   <link rel="icon" type="image/webp" href="../assets/wave-logo.webp">
-  <link rel="stylesheet" href="../product-v7.css?v=8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Oswald:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../product-v7.css?v=10">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Wave — EmDiSoftware">
   <meta property="og:description" content="Звук и Bluetooth в одном небольшом виджете для Windows.">
   <meta property="og:url" content="https://adamanomatik.github.io/wave/">
   <meta property="og:image" content="https://adamanomatik.github.io/assets/wave-preview-ru.webp">
-  <style>
-    .wave-preview { display:block; width:100%; height:auto; border-radius:20px; }
-  </style>
 </head>
 <body>
   <header class="site-header">
@@ -55,8 +55,14 @@
     </section>
     <div class="content-section">
       <div class="shell">
-        <img class="wave-preview" src="../assets/wave-preview-ru.webp" width="1568" height="1004" loading="lazy" data-lang="ru" alt="Вкладки «Звук» и Bluetooth с выбором наушников, ползунком громкости и списком устройств">
-        <img class="wave-preview" src="../assets/wave-preview-en.webp" width="1568" height="1004" loading="lazy" data-lang="en" hidden alt="The Sound and Bluetooth tabs, with headphones selected, the volume slider and paired devices">
+        <div class="product-preview-frame">
+          <div class="product-preview-bar">
+            <span>WAVE · INTERFACE PREVIEW</span>
+            <span>WIN 10/11 · v1.2.0</span>
+          </div>
+          <img class="product-preview-img" src="../assets/wave-preview-ru.webp" width="1568" height="1004" loading="lazy" data-lang="ru" alt="Вкладки «Звук» и Bluetooth с выбором наушников, ползунком громкости и списком устройств">
+          <img class="product-preview-img" src="../assets/wave-preview-en.webp" width="1568" height="1004" loading="lazy" data-lang="en" hidden alt="The Sound and Bluetooth tabs, with headphones selected, the volume slider and paired devices">
+        </div>
       </div>
     </div>
     <section class="content-section">
@@ -106,6 +112,7 @@
       </a>
     </div>
   </footer>
-  <script src="../product-v7.js?v=7"></script>
+  <script src="../product-v7.js?v=9"></script>
 </body>
 </html>
+

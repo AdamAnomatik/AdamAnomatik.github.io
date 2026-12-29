@@ -1,4 +1,4 @@
-/* EmDiSoftware product script build v7 */
+/* EmDiSoftware product script build v9 */
 (() => {
   const key = "emdisoftware-language";
   const root = document.documentElement;
@@ -16,6 +16,7 @@
     });
 
     root.lang = active;
+    button?.setAttribute("aria-label", active === "en" ? "Switch language" : "Переключить язык");
 
     try {
       localStorage.setItem(key, active);
