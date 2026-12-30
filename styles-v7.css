@@ -1,4 +1,4 @@
-/* EmDiSoftware — Editorial Graphite stylesheet (v17) */
+/* EmDiSoftware — Editorial Graphite stylesheet (v20) */
 :root {
   --bg: #181b21;
   --surface: #20242d;
@@ -632,10 +632,6 @@ p {
   transition: border-color 150ms var(--ease-out);
 }
 
-.shot-btn--lead {
-  aspect-ratio: 16 / 10;
-}
-
 .shot-btn--duo {
   aspect-ratio: 16 / 10;
 }
@@ -645,6 +641,10 @@ p {
   height: 100%;
   object-fit: cover;
   object-position: top left;
+}
+
+.shot-btn--lead img {
+  height: auto;
 }
 
 .shot-btn--center img {

@@ -1,4 +1,4 @@
-/* EmDiSoftware main script build v19 */
+/* EmDiSoftware main script build v20 */
 (() => {
   const storageKey = "emdisoftware-language";
   const dlCacheKey = "emdisoftware-gh-downloads-v3";
@@ -42,7 +42,7 @@
     "Simpltask-Releases": 1692,
     "SimplNote-Releases": 880,
     "SimplPlayer-Releases": 841,
-    "Pidjmail-Releases": 152,
+    "Pidjmail-Releases": 180,
     "Wave": 10,
     "DesktopCopy-Releases": 0,
     "SimplClip-Releases": 6,
