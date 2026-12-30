@@ -1,4 +1,4 @@
-/* EmDiSoftware main script build v16 */
+/* EmDiSoftware main script build v17 */
 (() => {
   const storageKey = "emdisoftware-language";
   const dlCacheKey = "emdisoftware-gh-downloads-v2";
@@ -6,6 +6,11 @@
 
   const root = document.documentElement;
   const langButton = document.querySelector(".language-switch");
+  const contactButton = document.querySelector(".contact-button");
+  const contactDialog = document.getElementById("contact-dialog");
+  const contactCloseButton = document.querySelector(".contact-dialog__close");
+  const contactCopyButton = document.querySelector(".contact-copy-button");
+
   const supportButton = document.querySelector(".support-button");
   const supportDialog = document.getElementById("support-dialog");
   const supportCloseButton = document.querySelector(".support-dialog__close");
@@ -170,6 +175,8 @@
     });
 
     root.lang = active;
+    contactCloseButton?.setAttribute("aria-label", active === "en" ? "Close" : "Закрыть");
+    contactButton?.setAttribute("aria-label", active === "en" ? "Contact" : "Контакты");
     supportCloseButton?.setAttribute("aria-label", active === "en" ? "Close" : "Закрыть");
     previewCloseButton?.setAttribute("aria-label", active === "en" ? "Close" : "Закрыть");
     supportButton?.setAttribute("aria-label", active === "en" ? "Donate" : "Поддержать");
@@ -216,6 +223,59 @@
 
   langButton?.addEventListener("click", () => {
     applyLanguage(root.lang === "ru" ? "en" : "ru");
+  });
+
+  contactButton?.addEventListener("click", () => {
+    contactDialog?.showModal();
+  });
+
+  contactCloseButton?.addEventListener("click", () => {
+    contactDialog?.close();
+  });
+
+  contactDialog?.addEventListener("click", (event) => {
+    if (event.target === contactDialog) {
+      contactDialog.close();
+    }
+  });
+
+  let copyResetTimer = null;
+  contactCopyButton?.addEventListener("click", async () => {
+    const email = contactCopyButton.dataset.copyEmail || "edmisoftware@gmail.com";
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(email);
+      } else {
+        const tmp = document.createElement("textarea");
+        tmp.value = email;
+        tmp.setAttribute("readonly", "");
+        tmp.style.position = "fixed";
+        tmp.style.opacity = "0";
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        document.body.removeChild(tmp);
+      }
+      const isEn = root.lang === "en";
+      const doneSpan = contactCopyButton.querySelector('[data-copy-label="done"]');
+      const idleSpans = contactCopyButton.querySelectorAll('[data-copy-label="idle"]');
+      if (doneSpan) {
+        doneSpan.textContent = isEn ? "Copied" : "Скопировано";
+        doneSpan.hidden = false;
+      }
+      idleSpans.forEach((s) => { s.hidden = true; });
+      contactCopyButton.classList.add("is-copied");
+      clearTimeout(copyResetTimer);
+      copyResetTimer = setTimeout(() => {
+        if (doneSpan) doneSpan.hidden = true;
+        idleSpans.forEach((s) => {
+          s.hidden = s.dataset.lang !== (root.lang === "en" ? "en" : "ru");
+        });
+        contactCopyButton.classList.remove("is-copied");
+      }, 2000);
+    } catch {
+      // Ignore clipboard failures
+    }
   });
 
   supportButton?.addEventListener("click", () => {

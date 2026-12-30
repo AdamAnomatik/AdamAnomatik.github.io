@@ -1,4 +1,4 @@
-/* EmDiSoftware — Editorial Graphite stylesheet (v16) */
+/* EmDiSoftware — Editorial Graphite stylesheet (v17) */
 :root {
   --bg: #181b21;
   --surface: #20242d;
@@ -25,7 +25,7 @@
   --font-body: "Golos Text", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --shell: 1200px;
+  --shell: 1400px;
   --radius: 8px;
   --radius-sm: 6px;
 }
@@ -226,6 +226,7 @@ p {
   gap: 8px;
 }
 
+.contact-button,
 .support-button,
 .language-switch {
   min-height: 35px;
@@ -244,11 +245,19 @@ p {
   transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 140ms var(--ease-out);
 }
 
+.contact-button svg,
 .support-button svg {
   width: 14px;
   height: 14px;
-  color: var(--accent-text);
   flex-shrink: 0;
+}
+
+.contact-button svg {
+  color: var(--text-soft);
+}
+
+.support-button svg {
+  color: var(--accent-text);
 }
 
 .language-switch {
@@ -259,6 +268,7 @@ p {
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .contact-button:hover,
   .support-button:hover,
   .language-switch:hover {
     background: var(--surface-2);
@@ -266,6 +276,7 @@ p {
   }
 }
 
+.contact-button:active,
 .support-button:active,
 .language-switch:active {
   transform: scale(0.97);
@@ -481,8 +492,8 @@ p {
 /* Tier 1: Lead Feature Spread (Pidjmail — wide editorial showcase) */
 .lead-feature {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: 32px;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: 36px;
   align-items: center;
   padding: 28px;
   margin-bottom: 20px;
@@ -825,10 +836,10 @@ p {
 
 .catalog-row {
   display: grid;
-  grid-template-columns: 44px minmax(150px, 210px) minmax(0, 1fr) 150px 110px;
+  grid-template-columns: 44px minmax(160px, 230px) minmax(0, 1fr) 150px 110px;
   align-items: center;
-  gap: 18px;
-  padding: 16px 12px;
+  gap: 20px;
+  padding: 16px 14px;
   border-bottom: 1px solid var(--border);
   transition: background-color 150ms var(--ease-out);
 }
@@ -900,7 +911,7 @@ p {
   color: var(--text-soft);
   font-size: 14px;
   line-height: 1.48;
-  max-width: 58ch;
+  max-width: 68ch;
 }
 
 .catalog-row-stats {
@@ -986,6 +997,7 @@ p {
 /* ==========================================================================
    DIALOGS (SUPPORT & PREVIEW LIGHTBOX)
    ========================================================================== */
+.contact-dialog,
 .support-dialog,
 .preview-dialog {
   width: min(calc(100% - 28px), 480px);
@@ -1001,10 +1013,11 @@ p {
 }
 
 .preview-dialog {
-  width: min(calc(100% - 28px), 1120px);
+  width: min(calc(100% - 28px), 1280px);
   max-height: calc(100dvh - 36px);
 }
 
+.contact-dialog::backdrop,
 .support-dialog::backdrop,
 .preview-dialog::backdrop {
   background: rgba(8, 10, 14, 0.78);
@@ -1024,6 +1037,7 @@ p {
   color: var(--text);
 }
 
+.contact-dialog__close,
 .support-dialog__close,
 .preview-dialog__close {
   width: 32px;
@@ -1041,6 +1055,7 @@ p {
   transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
 }
 
+.contact-dialog__close:hover,
 .support-dialog__close:hover,
 .preview-dialog__close:hover {
   background: var(--accent);
@@ -1048,10 +1063,12 @@ p {
   color: #ffffff;
 }
 
+.contact-dialog__content,
 .support-dialog__content {
   padding: 22px;
 }
 
+.contact-dialog h2,
 .support-dialog h2 {
   margin-bottom: 8px;
   font-size: 22px;
@@ -1061,10 +1078,64 @@ p {
   color: var(--text);
 }
 
+.contact-dialog__description,
 .support-dialog__description {
   margin-bottom: 18px;
   color: var(--text-soft);
   font-size: 14.5px;
+}
+
+.contact-card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-inset);
+}
+
+.contact-email-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.contact-email-value {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  word-break: break-all;
+}
+
+.contact-copy-button {
+  min-height: 30px;
+  padding: 0 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contact-copy-button:hover {
+    background: #353c4c;
+    border-color: #606d86;
+  }
+}
+
+.contact-copy-button.is-copied {
+  border-color: #2f8f6b;
+  color: #74d6a5;
 }
 
 .donation-provider-stack {
@@ -1211,10 +1282,12 @@ p {
   .header-controls {
     margin-left: auto;
   }
+  .contact-button,
   .support-button {
     width: 35px;
     padding: 0;
   }
+  .contact-button > span[data-lang],
   .support-button > span[data-lang] {
     display: none !important;
   }

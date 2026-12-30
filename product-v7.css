@@ -1,4 +1,4 @@
-/* EmDiSoftware — Matte Graphite Studio product page styles (v10) */
+/* EmDiSoftware — Matte Graphite Studio product page styles (v12) */
 :root {
   --bg: #181b21;
   --surface: #21252e;
@@ -43,7 +43,7 @@
   --green: #74d6a5;
   --amber: #e8bd6a;
 
-  --shell: 1180px;
+  --shell: 1360px;
   --font-body: "Golos Text", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -495,9 +495,23 @@ h1 {
 
 .footer-layout {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
+}
+
+.footer-contact-link {
+  color: var(--text-soft);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 150ms var(--ease-out);
+}
+
+.footer-contact-link:hover {
+  color: var(--text);
+  text-decoration: underline;
 }
 
 .site-footer p {
