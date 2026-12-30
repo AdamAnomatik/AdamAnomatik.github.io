@@ -1,12 +1,16 @@
 <!doctype html>
-<html lang="ru" style="--accent:#efa083;--accent-2:#b85643">
+<html lang="ru" style="--accent:#efa083;--accent-2:#e86c52">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <meta name="theme-color" content="#181b21">
   <meta name="color-scheme" content="dark">
-  <title>Wave — EmDiSoftware</title>
-  <meta name="description" content="Wave — виджет для Windows. Выбирайте звуковой выход, меняйте громкость и подключайте Bluetooth-устройства прямо с рабочего стола.">
+  <meta name="site-build" content="v13">
+  <title>Wave 1.3.0 — аудио-виджет «Акустический диск» и Bluetooth для Windows | EmDiSoftware</title>
+  <meta name="description" content="Wave 1.3.0 — компактный Hi-Fi виджет для Windows в дизайне «Акустический диск»: поворотный регулятор громкости, переключение наушников и колонок, тумблер Bluetooth и заряд батареи прямо на рабочем столе.">
   <link rel="canonical" href="https://adamanomatik.github.io/wave/">
   <link rel="icon" type="image/webp" href="../assets/wave-logo.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,10 +18,27 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Oswald:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="../product-v7.css?v=12">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Wave — EmDiSoftware">
-  <meta property="og:description" content="Звук и Bluetooth в одном небольшом виджете для Windows.">
+  <meta property="og:title" content="Wave 1.3.0 — аудио-виджет «Акустический диск» и Bluetooth для Windows">
+  <meta property="og:description" content="Поворотный Hi-Fi регулятор громкости, переключение выходов звука, тумблер Bluetooth и заряд батареи в одном компактном виджете для Windows.">
   <meta property="og:url" content="https://adamanomatik.github.io/wave/">
-  <meta property="og:image" content="https://adamanomatik.github.io/assets/wave-preview-ru.webp">
+  <meta property="og:image" content="https://adamanomatik.github.io/assets/wave-preview-ru.png?v=130">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Wave",
+    "alternateName": "EmDiSoftware Wave",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Windows 10, Windows 11",
+    "softwareVersion": "1.3.0",
+    "dateModified": "2026-12-30",
+    "url": "https://adamanomatik.github.io/wave/",
+    "downloadUrl": "https://github.com/AdamAnomatik/Wave/releases/download/v1.3.0/Wave.exe",
+    "releaseNotes": "https://github.com/AdamAnomatik/Wave/releases/tag/v1.3.0",
+    "publisher": { "@type": "Organization", "name": "EmDiSoftware", "url": "https://adamanomatik.github.io/" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -38,15 +59,15 @@
   <main>
     <section class="product-hero">
       <div class="shell product-layout">
-        <div class="logo-stage"><img src="../assets/wave-logo.webp" alt="" width="256" height="256"></div>
+        <div class="logo-stage"><img src="../assets/wave-logo.webp" alt="Wave" width="256" height="256"></div>
         <div>
           <h1>Wave</h1>
-          <p class="hero-description" data-lang="ru">Переключите звук с колонок на наушники, убавьте громкость или подключите Bluetooth-устройство. Всё это можно сделать из небольшого виджета на рабочем столе Windows.</p>
-          <p class="hero-description" data-lang="en" hidden>Switch from speakers to headphones, turn the volume down, or connect a Bluetooth device. Wave puts those controls in a small widget on your Windows desktop.</p>
-          <div class="meta-row"><span>Windows 10 / 11</span><span>x64</span><span>1.2.0</span></div>
+          <p class="hero-description" data-lang="ru">Переключайте звук с колонок на наушники в один клик, точно регулируйте громкость поворотным Hi-Fi диском и управляйте Bluetooth-аксессуарами прямо с рабочего стола Windows.</p>
+          <p class="hero-description" data-lang="en" hidden>Switch between speakers and headphones in one click, dial in volume with a precision rotary encoder, and control Bluetooth accessories straight from your Windows desktop.</p>
+          <div class="meta-row"><span>Windows 10 / 11</span><span>x64</span><span>Free</span><span>1.3.0</span></div>
           <div class="button-row">
-            <a class="button button-primary" href="https://github.com/AdamAnomatik/Wave/releases/download/v1.2.0/Wave.exe">
-              <span data-lang="ru">Скачать Wave.exe</span><span data-lang="en" hidden>Download Wave.exe</span><span aria-hidden="true">↓</span>
+            <a class="button button-primary" href="https://github.com/AdamAnomatik/Wave/releases/download/v1.3.0/Wave.exe">
+              <span data-lang="ru">Скачать Wave.exe · 1.3.0</span><span data-lang="en" hidden>Download Wave.exe · 1.3.0</span><span aria-hidden="true">↓</span>
             </a>
             <a class="button button-secondary" href="https://github.com/AdamAnomatik/Wave">GitHub <span aria-hidden="true">↗</span></a>
           </div>
@@ -57,34 +78,34 @@
       <div class="shell">
         <div class="product-preview-frame">
           <div class="product-preview-bar">
-            <span>WAVE · INTERFACE PREVIEW</span>
-            <span>WIN 10/11 · v1.2.0</span>
+            <span>WAVE · PRECISION ROTARY DECK</span>
+            <span>WIN 10/11 · v1.3.0</span>
           </div>
-          <img class="product-preview-img" src="../assets/wave-preview-ru.webp" width="1568" height="1004" loading="lazy" data-lang="ru" alt="Вкладки «Звук» и Bluetooth с выбором наушников, ползунком громкости и списком устройств">
-          <img class="product-preview-img" src="../assets/wave-preview-en.webp" width="1568" height="1004" loading="lazy" data-lang="en" hidden alt="The Sound and Bluetooth tabs, with headphones selected, the volume slider and paired devices">
+          <img class="product-preview-img" src="../assets/wave-preview-ru.png?v=130" width="1860" height="1020" loading="lazy" data-lang="ru" alt="Wave 1.3.0 — Акустический диск, вкладка Bluetooth, мини-полоска и панель оформления">
+          <img class="product-preview-img" src="../assets/wave-preview-en.png?v=130" width="1860" height="1020" loading="lazy" data-lang="en" hidden alt="Wave 1.3.0 — Precision Rotary Deck, Bluetooth panel, compact bar, and Appearance settings">
         </div>
       </div>
     </div>
     <section class="content-section">
       <div class="shell">
         <div class="section-heading">
-          <h2 data-lang="ru">Как пользоваться</h2><h2 data-lang="en" hidden>Using Wave</h2>
+          <h2 data-lang="ru">Главное о приложении</h2><h2 data-lang="en" hidden>Highlights</h2>
         </div>
         <div class="feature-grid">
           <article class="feature-card">
-            <h3 data-lang="ru">Звук</h3><h3 data-lang="en" hidden>Sound</h3>
-            <p data-lang="ru">Нажмите на наушники, колонки или монитор, чтобы выбрать выход Windows. Ползунок меняет громкость, а кнопка рядом выключает и включает звук.</p>
-            <p data-lang="en" hidden>Click your headphones, speakers or monitor to make it the Windows output. Drag the slider to change the volume, or click the speaker icon to mute.</p>
+            <h3 data-lang="ru">Акустический диск и живой звук</h3><h3 data-lang="en" hidden>Rotary encoder &amp; live audio sync</h3>
+            <p data-lang="ru">Поворотный регулятор с 21 делением, кнопками ±10%, прокруткой колёсиком мыши и Mute по центру. Переключает вывод сразу для системы, мультимедиа и звонков.</p>
+            <p data-lang="en" hidden>Calibrated 21-tick rotary dial with ±10% steps, scroll-wheel control, and center tap-to-mute. Switches Windows playback across Console, Multimedia, and Communications roles.</p>
           </article>
           <article class="feature-card">
-            <h3>Bluetooth</h3>
-            <p data-lang="ru">Нажмите на сохранённые наушники или колонку, чтобы подключить их снова. Для нового аксессуара включите на нём режим сопряжения и выберите «Новое устройство».</p>
-            <p data-lang="en" hidden>Click a paired headset or speaker to reconnect. For a new accessory, put it in pairing mode and choose “Add a device”.</p>
+            <h3 data-lang="ru">Bluetooth и заряд батареи</h3><h3 data-lang="en" hidden>Bluetooth power &amp; battery levels</h3>
+            <p data-lang="ru">Включайте и выключайте адаптер Bluetooth тумблером прямо в виджете, следите за зарядом наушников и мыши и подключайте новые аксессуары без лишних окон.</p>
+            <p data-lang="en" hidden>Toggle your Bluetooth radio directly inside Wave, monitor live battery percentages on connected headphones and mice, and pair nearby devices in one click.</p>
           </article>
           <article class="feature-card">
-            <h3 data-lang="ru">Вид и язык</h3><h3 data-lang="en" hidden>Appearance and language</h3>
-            <p data-lang="ru">В меню «••• → Оформление» можно выбрать цвет, прозрачность и язык. Кнопка с минусом сворачивает виджет в полоску с названием текущего выхода.</p>
-            <p data-lang="en" hidden>Open “••• → Appearance” to pick a color, adjust transparency or switch languages. Click the minus button to fold the widget into a strip showing the current output.</p>
+            <h3 data-lang="ru">Тёмная и светлая тема, мини-режим</h3><h3 data-lang="en" hidden>Dark &amp; Light themes, compact bar</h3>
+            <p data-lang="ru">Сворачивайте виджет в компактную полоску с кнопкой Mute и прокруткой громкости колёсиком. Выбирайте тёмную или светлую тему, акцентный цвет, прозрачность и автозапуск.</p>
+            <p data-lang="en" hidden>Collapse Wave into a sleek compact bar with quick mute and scroll-wheel volume. Switch between Dark and Light themes, pick custom accents, transparency, and Windows autostart.</p>
           </article>
         </div>
       </div>
@@ -93,12 +114,12 @@
       <div class="shell">
         <div class="status-panel">
           <div>
-            <h2 data-lang="ru">Первый запуск</h2><h2 data-lang="en" hidden>First run</h2>
-            <p data-lang="ru">Сохраните Wave.exe в удобной папке и откройте его двойным щелчком. Подойдёт 64-разрядная Windows 11 или Windows 10 со сборки 19041. Среда .NET уже включена.</p>
-            <p data-lang="en" hidden>Save Wave.exe to a folder you want to keep and double-click it. It runs on 64-bit Windows 11 and Windows 10 build 19041 or newer. The .NET runtime is included.</p>
+            <h2 data-lang="ru">Что нового в 1.3.0</h2><h2 data-lang="en" hidden>What’s new in 1.3.0</h2>
+            <p data-lang="ru">Полный редизайн «Акустический диск», тёмная и светлая темы, мгновенная синхронизация Core Audio без подвисаний UI, переключение роли связи, тумблер питания Bluetooth, индикация батареи аксессуаров, автозапуск с Windows и обновлённый мини-режим.</p>
+            <p data-lang="en" hidden>Full Precision Rotary Deck redesign, Dark &amp; Light themes, real-time Core Audio event sync, async non-blocking volume control, Communications role switching, Bluetooth radio toggle, battery level badges, Windows autostart, and upgraded compact bar.</p>
           </div>
-          <a class="button button-secondary" href="https://github.com/AdamAnomatik/Wave/releases/tag/v1.2.0">
-            <span data-lang="ru">О релизе 1.2.0</span><span data-lang="en" hidden>Release notes</span>
+          <a class="button button-primary" href="https://github.com/AdamAnomatik/Wave/releases/tag/v1.3.0">
+            <span data-lang="ru">Открыть релиз 1.3.0</span><span data-lang="en" hidden>Open release 1.3.0</span>
           </a>
         </div>
       </div>
@@ -116,5 +137,3 @@
   <script src="../product-v7.js?v=9"></script>
 </body>
 </html>
-
-
