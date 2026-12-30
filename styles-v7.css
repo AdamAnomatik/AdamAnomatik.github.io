@@ -700,6 +700,16 @@ p {
   border-left: 1px solid var(--border);
 }
 
+.utility-strip-item.utility-strip-wide {
+  grid-column: 1 / -1;
+  border-left: 0;
+  border-top: 1px solid var(--border);
+}
+
+.utility-strip-wide .utility-strip-main p {
+  max-width: 76ch;
+}
+
 .utility-strip-main {
   display: flex;
   align-items: flex-start;

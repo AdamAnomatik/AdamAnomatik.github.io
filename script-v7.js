@@ -1,7 +1,7 @@
-/* EmDiSoftware main script build v17 */
+/* EmDiSoftware main script build v19 */
 (() => {
   const storageKey = "emdisoftware-language";
-  const dlCacheKey = "emdisoftware-gh-downloads-v2";
+  const dlCacheKey = "emdisoftware-gh-downloads-v3";
   const dlCacheTtlMs = 15 * 60 * 1000;
 
   const root = document.documentElement;
@@ -33,6 +33,7 @@
     "SimplPlayer-Releases",
     "Pidjmail-Releases",
     "Wave",
+    "DesktopCopy-Releases",
     "SimplClip-Releases",
     "SimplPass-Releases"
   ];
@@ -43,6 +44,7 @@
     "SimplPlayer-Releases": 841,
     "Pidjmail-Releases": 152,
     "Wave": 10,
+    "DesktopCopy-Releases": 0,
     "SimplClip-Releases": 6,
     "SimplPass-Releases": 3
   };
@@ -186,13 +188,13 @@
       document.title = "EmDiSoftware — free local Windows applications";
       document.querySelector('meta[name="description"]')?.setAttribute(
         "content",
-        "Free local Windows applications by EmDiSoftware: Simpltask, SimplNote, SimplPlayer, Pidjmail, Wave, SimplClip, SimplPass, SimplPage, and SimplDisk."
+        "Free local Windows applications by EmDiSoftware: Simpltask, SimplNote, SimplPlayer, Pidjmail, Wave, DesktopCopy, SimplClip, SimplPass, SimplPage, and SimplDisk."
       );
     } else {
       document.title = "EmDiSoftware — бесплатные локальные приложения для Windows";
       document.querySelector('meta[name="description"]')?.setAttribute(
         "content",
-        "Бесплатные локальные приложения EmDiSoftware для Windows: Simpltask, SimplNote, SimplPlayer, Pidjmail, Wave, SimplClip, SimplPass, SimplPage и SimplDisk."
+        "Бесплатные локальные приложения EmDiSoftware для Windows: Simpltask, SimplNote, SimplPlayer, Pidjmail, Wave, Копия, SimplClip, SimplPass, SimplPage и SimplDisk."
       );
     }
 
