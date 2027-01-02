@@ -1,0 +1,131 @@
+name: EmDi single-file packaging
+on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: false
+        default: ''
+    outputs:
+      packaged:
+        value: ${{ jobs.attach.outputs.packaged }}
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  plan:
+    if: github.repository_owner == 'AdamAnomatik' && (github.event_name == 'release' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      tasks: ${{ steps.scan.outputs.tasks }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: AdamAnomatik/AdamAnomatik.github.io
+          ref: 2539ba85027c4c0e8a4992425546ce69053e040d
+          persist-credentials: false
+          sparse-checkout: .github/emdi
+      - name: Identify eligible published files in the caller repository
+        id: scan
+        env:
+          EMDI_API_TOKEN: ${{ github.token }}
+          EMDI_TAG: ${{ inputs.tag }}
+        run: python3 -B .github/emdi/release_job.py plan
+  audit:
+    needs: plan
+    if: github.event_name == 'workflow_dispatch' && !inputs.tag
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: AdamAnomatik/AdamAnomatik.github.io
+          ref: 2539ba85027c4c0e8a4992425546ce69053e040d
+          persist-credentials: false
+          sparse-checkout: .github/emdi
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Check packaging tools and run offline tests
+        shell: pwsh
+        run: |
+          if (!(Test-Path -LiteralPath "$env:ProgramFiles\7-Zip\7z.exe")) { throw 'Missing 7-Zip' }
+          python -B -m unittest discover -s .github/emdi -p 'test_*.py'
+          if ($LASTEXITCODE) { throw 'Release checks failed' }
+  build:
+    needs: plan
+    if: needs.plan.outputs.tasks != '[]' && needs.plan.outputs.tasks != ''
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        item: ${{ fromJSON(needs.plan.outputs.tasks) }}
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: AdamAnomatik/AdamAnomatik.github.io
+          ref: 2539ba85027c4c0e8a4992425546ce69053e040d
+          persist-credentials: false
+          sparse-checkout: .github/emdi
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Check packaging tools and run offline tests
+        shell: pwsh
+        run: |
+          if (!(Test-Path -LiteralPath "$env:ProgramFiles\7-Zip\7z.exe")) { throw 'Missing 7-Zip' }
+          python -B -m unittest discover -s .github/emdi -p 'test_*.py'
+          if ($LASTEXITCODE) { throw 'Release checks failed' }
+      - name: Extract without running application code and verify the resulting package
+        env:
+          EMDI_TASK: ${{ toJSON(matrix.item) }}
+          EMDI_API_TOKEN: ${{ github.token }}
+        run: python -B .github/emdi/release_job.py build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: emdi-${{ github.run_id }}-${{ matrix.item.release }}
+          path: ${{ runner.temp }}/emdi-out/*.emdi.zip
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+  attach:
+    needs: [plan, build]
+    if: "!cancelled() && needs.plan.result == 'success' && needs.plan.outputs.tasks != '[]' && needs.plan.outputs.tasks != '' && needs.build.result != 'skipped'"
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        item: ${{ fromJSON(needs.plan.outputs.tasks) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    outputs:
+      packaged: ${{ steps.attach.outputs.packaged }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: AdamAnomatik/AdamAnomatik.github.io
+          ref: 2539ba85027c4c0e8a4992425546ce69053e040d
+          persist-credentials: false
+          sparse-checkout: .github/emdi
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: emdi-${{ github.run_id }}-${{ matrix.item.release }}
+          path: ${{ runner.temp }}/emdi-out
+      - name: Recheck the release and attach only the missing archive
+        id: attach
+        env:
+          EMDI_API_TOKEN: ${{ github.token }}
+          EMDI_TASK: ${{ toJSON(matrix.item) }}
+        run: |
+          set -euo pipefail
+          python3 -B .github/emdi/release_job.py attach
+          echo 'packaged=true' >> "$GITHUB_OUTPUT"
