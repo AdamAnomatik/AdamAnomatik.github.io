@@ -1,0 +1,16 @@
+{
+  "simplpdf": {"name":"SimplPDF","repo":"SimplPDF-Releases","file":"SimplPDF-{v}-setup.exe","type":"inno","exe":"SimplPDF.exe","minimum":"1.0.0","build":19041},
+  "simplbuild": {"name":"SimplBuild","repo":"AdamAnomatik.github.io","optional":true,"file":"SimplBuild-{v}-Setup.exe","type":"inno","exe":"SimplBuild.exe","minimum":"1.1.0","build":19041},
+  "simpldisk": {"name":"SimplDisk","repo":"AdamAnomatik.github.io","optional":true,"file":"SimplDisk.exe","type":"portable-exe","exe":"SimplDisk.exe","minimum":"0.2.6","build":19041,"kind":"portable"},
+  "simplpage": {"name":"SimplPage","repo":"AdamAnomatik.github.io","optional":true,"file":"Simplpages-{v}-win-x64-setup.exe","type":"nsis","exe":"desktop.exe","minimum":"0.1.0","build":19041},
+  "emditech": {"name":"EmDiTech","repo":"AdamAnomatik.github.io","optional":true,"file":"EmDiTech-{v}-x64.exe","type":"inno","exe":"Технический отдел.exe","minimum":"1.5.5","build":19041,"package":"emdi-suite"},
+  "emdiengine": {"name":"EmDiTech Editor","repo":"AdamAnomatik.github.io","optional":true,"file":"EmDiTech-Editor-{v}-x64.zip","type":"editor-zip","exe":"EmDiTech.exe","minimum":"1.0.0-rc.88","build":19041,"kind":"portable"},
+  "desktopcopy": {"name":"DesktopCopy","repo":"DesktopCopy-Releases","file":"DesktopCopy.exe","type":"portable-exe","exe":"DesktopCopy.exe","minimum":"1.1.0","build":19041,"kind":"portable"},
+  "simpltask": {"name":"Simpltask","repo":"Simpltask-Releases","file":"Simpltask-Setup-{v}.exe","type":"nsis","exe":"Simpltask.exe","minimum":"0.6.0","build":19041},
+  "simplplayer": {"name":"SimplPlayer","repo":"SimplPlayer-Releases","file":"SimplPlayer-{v}-win-x64-setup.exe","type":"inno","exe":"SimplPlayer.App.exe","minimum":"1.2.0","build":19041},
+  "simplnote": {"name":"SimplNote","repo":"SimplNote-Releases","file":"SimplNote-{v}-win-x64-setup.exe","type":"inno","exe":"SimplNote.App.exe","minimum":"1.2.0","build":17763},
+  "pidjmail": {"name":"Pidjmail","repo":"Pidjmail-Releases","file":"Pidjmail-Setup-{v}-x64.exe","type":"nsis","exe":"Pidjmail.exe","minimum":"0.7.15","build":19041},
+  "wave": {"name":"Wave","repo":"Wave","file":"Wave.exe","type":"portable-exe","exe":"Wave.exe","minimum":"1.3.0","build":19041,"kind":"portable"},
+  "simplclip": {"name":"SimplClip","repo":"SimplClip-Releases","file":"SimplClip-{v}-win-x64-setup.exe","type":"inno","exe":"SimplClip.exe","minimum":"1.0.0","build":19041},
+  "simplpass": {"name":"SimplPass","repo":"SimplPass-Releases","file":"SimplPass-{v}-win-x64-setup.exe","type":"inno","exe":"SimplPass.App.exe","minimum":"1.0.1","build":19041}
+}

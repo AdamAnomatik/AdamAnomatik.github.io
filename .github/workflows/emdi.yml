@@ -1,0 +1,109 @@
+name: EmDi Update
+on:
+  repository_dispatch:
+    types: [emdi-release]
+  workflow_dispatch:
+  schedule:
+    - cron: '13,43 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/emdi/controls.json'
+      - '.github/emdi/catalog.json'
+      - '.github/emdi/trusted-clients.json'
+permissions:
+  contents: read
+concurrency:
+  group: emdi-pages-manifest
+  cancel-in-progress: false
+env:
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  scan:
+    if: vars.EMDI_CHANNEL_ENABLED == 'true' && github.ref == 'refs/heads/main' && github.repository == 'AdamAnomatik/AdamAnomatik.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      changed: ${{ steps.scan.outputs.changed }}
+      digest: ${{ steps.scan.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check public releases across all repositories
+        id: scan
+        env:
+          EMDI_API_TOKEN: ${{ github.token }}
+        run: python3 -B .github/emdi/channel.py scan
+  validate:
+    needs: scan
+    if: needs.scan.outputs.changed == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 45
+    outputs:
+      validated: ${{ steps.audit.outputs.validated }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Run channel checks without production secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B .github/emdi/test_generate.py
+          python -B .github/emdi/test_pages.py
+          python -B .github/emdi/test_channel.py
+      - name: Download and verify release assets without executing them
+        id: audit
+        env:
+          EMDI_API_TOKEN: ${{ github.token }}
+          EXPECTED_RELEASES: ${{ needs.scan.outputs.digest }}
+        run: python -B .github/emdi/channel.py validate
+  publish:
+    needs: [scan, validate]
+    if: needs.validate.outputs.validated != '' && needs.validate.outputs.validated == needs.scan.outputs.digest && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions:
+      contents: write
+      pages: write
+    environment: emdi-production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Recompute metadata and require the exact verified set
+        env:
+          EXPECTED_RELEASES: ${{ needs.validate.outputs.validated }}
+          EMDI_API_TOKEN: ${{ github.token }}
+        run: python3 -B .github/emdi/channel.py render
+      - name: Sign on a clean worker and verify with the embedded public key
+        env:
+          EMDI_SIGNING_KEY: ${{ secrets.EMDI_SIGNING_KEY }}
+        run: |
+          set -euo pipefail
+          node .github/emdi/sign.cjs updates/updates.json .github/emdi/public.pem
+          node .github/emdi/sign.cjs updates/updates.json .github/emdi/public.pem verify
+      - name: Publish one commit and request Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add updates/updates.json updates/updates.json.sig index.html '*/index.html'
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh verified EmDi Update releases"
+            git -c credential.helper= -c 'credential.https://github.com.helper=!gh auth git-credential' push origin HEAD:main
+          fi
+          built=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '.commit + "/" + .status' || true)
+          if [ "$built" != "$(git rev-parse HEAD)/built" ]; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+          fi
+      - name: Verify the exact signed bytes on public Pages
+        timeout-minutes: 9
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B .github/emdi/check_pages.py

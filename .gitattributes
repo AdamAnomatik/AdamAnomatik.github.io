@@ -1,0 +1,3 @@
+updates/updates.json -text
+updates/updates.json.sig binary
+.github/emdi/public.pem -text

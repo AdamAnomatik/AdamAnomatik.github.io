@@ -1,0 +1,16 @@
+name: Refresh EmDi catalog after a site release
+on:
+  release:
+    types: [published, edited, unpublished, deleted]
+permissions:
+  actions: write
+jobs:
+  dispatch:
+    if: vars.EMDI_CHANNEL_ENABLED == 'true' && github.repository == 'AdamAnomatik/AdamAnomatik.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Reconcile on main without checking out tag contents
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/AdamAnomatik/AdamAnomatik.github.io/actions/workflows/emdi.yml/dispatches -f ref=main --silent
