@@ -11,6 +11,7 @@ import urllib.error
 import urllib.request
 
 import generate as g
+import autopackage as pack
 
 UTC = dt.timezone.utc
 DEST = g.SITE / 'updates' / 'updates.json'
@@ -64,15 +65,53 @@ def identity(feed):
     return hashlib.sha256(data.encode('utf8')).hexdigest()
 
 
-def candidate(old, fetch=public, verify=False, now=None):
+def ready_releases(repo, old, fetch=public):
+    """Keep earlier offers usable while a new primary awaits the packaging worker.
+
+    Never hide removal or mutation of a previously signed package. Missing assets for
+    such a release must go through the normal failure / explicit revocation checks.
+    """
+    known = {(key, row['version']) for key, rows in prior(old)['applications'].items() for row in rows}
+    for row in fetch(repo):
+        wait = False
+        for app, cfg in g.CAT.items():
+            prefix = g.prefix(app, cfg)
+            if cfg['repo'] != repo or not row['tag_name'].startswith(prefix):
+                continue
+            ver = row['tag_name'][len(prefix):]
+            if (app, ver) in known or cfg.get('notifyOnly') or cfg.get('variants'):
+                continue
+            if not re.fullmatch(r'\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?', ver):
+                continue
+            if g.version(ver) < g.version(cfg['minimum']):
+                continue
+            if g.CONTROL.get(app+'/'+ver, {}).get('status') in ('paused', 'revoked'):
+                continue
+            main, update = pack.names(app, ver)
+            names = {a['name'] for a in row['assets'] if a['state'] == 'uploaded' and a.get('digest')}
+            if cfg['type'] == 'portable-exe' and cfg['file'] in names:
+                # Backward compatibility with a previously prepared EXE plus update.
+                main = cfg['file']
+            if not {main, update} <= names:
+                wait = True
+                print('Pending release files:', app, ver)
+        if not wait:
+            yield row
+
+
+def candidate(old, fetch=public, verify=False, now=None, pair_check=False):
     now = now or dt.datetime.now(UTC).replace(microsecond=0)
     previous = prior(old)
     restricted = g.restrict_previous(old, now) if old else None
     if restricted:
         feed = restricted
     else:
+        pairs = pack.PairCheck()
         def check(item, meta, exe):
             if verify:
+                if pair_check and not any(x['version'] == meta['version'] for x in
+                                          g.read(g.HERE/'initial-assets.json')['applications'].get(meta['id'], [])):
+                    return retry(lambda: pairs.verify(item, meta))
                 return retry(lambda: g.download(item, meta, exe))
             return None
         feed = g.generate(fetch, check, previous)
@@ -114,7 +153,8 @@ def main():
     args = parser.parse_args()
     now = dt.datetime.now(UTC).replace(microsecond=0)
     old = g.verified_previous(DEST)
-    feed, restricted = candidate(old, verify=args.stage == 'validate', now=now)
+    feed, restricted = candidate(old, fetch=lambda repo: ready_releases(repo, old),
+                                 verify=args.stage == 'validate', now=now, pair_check=True)
     changed = needed(old, feed, now)
     print('Enrolled:', len(feed['applications']), 'With releases:', len(prior(feed)['applications']))
     if args.stage == 'scan':

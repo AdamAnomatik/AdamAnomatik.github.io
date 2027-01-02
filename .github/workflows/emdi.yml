@@ -40,7 +40,7 @@ jobs:
     needs: scan
     if: needs.scan.outputs.changed == 'true'
     runs-on: windows-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     outputs:
       validated: ${{ steps.audit.outputs.validated }}
     steps:
@@ -51,9 +51,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python -B .github/emdi/test_generate.py
-          python -B .github/emdi/test_pages.py
-          python -B .github/emdi/test_channel.py
+          python -B -m unittest discover -s .github/emdi -p 'test_*.py'
       - name: Download and verify release assets without executing them
         id: audit
         env:

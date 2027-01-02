@@ -71,8 +71,9 @@ def verify(src,item,meta,exe,*,local=None):
         need(f.tell()==item['fileSize'] and sha.hexdigest()==item['sha256'],'Hash mismatch')
         f.seek(0)
         editor=item['type']=='editor-zip'
+        portable=item['type']=='portable-zip'
         suite=item['type']=='emdi-suite'
-        if not editor and not suite and item['type']!='emdi-zip':
+        if not editor and not portable and not suite and item['type']!='emdi-zip':
             need(f.read(2)==b'MZ','No MZ');f.seek(60);f.seek(int.from_bytes(f.read(4),'little'))
             need(f.read(4)==b'PE\0\0','No PE')
             f.seek(0)
@@ -91,7 +92,10 @@ def verify(src,item,meta,exe,*,local=None):
                 notice=meta['id']=='simplbuild' and n in ('ThirdParty/.NET-LICENSE.txt','ThirdParty/.NET-ThirdPartyNotices.txt')
                 if n!='.emdi-package.json' and not suite and not notice:
                     need(not re.search(r'(^|/)(\.|unins|settings\.json|config\.json|history\.json|license\.json|user\.config|(?:data|profiles?|backups?)/)|\.(db|sqlite3?|pfx|pem|key|ini|user)$|~',n,re.I),'Personal file in payload')
-            if editor:
+            if portable:
+                helper='EmDi.Update.exe'
+                need(meta['kind']=='portable' and set(names)=={exe,helper},'Incomplete portable ZIP')
+            elif editor:
                 need(meta['id']=='emdiengine' and all(n.startswith('EmDiTech/') for n in names),'Editor layout')
                 exe='EmDiTech/'+exe
                 helper='EmDiTech/EmDi.Update.exe'
@@ -148,7 +152,12 @@ def extract(app,c,r,check):
         kind=spec.get('kind',c.get('kind','installed'));arch=spec.get('architecture','x64')
         main=spec.get('file',c['file']).format(v=v)
         pkg=f'{app}-{v}-{kind}-{arch}.emdi.zip'
-        expected=[(main,spec.get('type',c['type']))]
+        main_type=spec.get('type',c['type'])
+        if main_type=='portable-exe':
+            portable_zip=c['name']+'-'+v+'-win-x64-portable.zip'
+            if portable_zip in assets:
+                main,main_type=portable_zip,'portable-zip'
+        expected=[(main,main_type)]
         if not c.get('notifyOnly') and (c.get('optional') or pkg in assets or version(v)>version(c['minimum'])):
             expected.append((pkg,c.get('package','emdi-zip')))
         primary=None
@@ -232,7 +241,7 @@ def update_site(out,root=SITE):
                 match=re.search(re.escape(base)+r'download/v(\d+\.\d+\.\d+)/([^"\s]+)',html)
                 if not match or version(match[1])>=version(r['version']):return html
                 download=r['assets'][0]
-                if download['kind']=='portable':
+                if download['kind']=='portable' and download['type']!='portable-zip':
                     download=next((a for a in r['assets'] if a['type']=='emdi-zip'),download)
                 old_url=match[0]
                 # Only change the complete URL. A .sha256 sidecar is a separate asset.
@@ -241,7 +250,7 @@ def update_site(out,root=SITE):
                 checksum=r'<a href="'+re.escape(old_url)+r'\.sha256">SHA-256</a>'
                 checksum=r'(?:'+checksum+r'|<span>SHA-256 <code data-emdi-sha style="overflow-wrap:anywhere">[a-f0-9]{64}</code></span>)'
                 html=re.sub(checksum,lambda _:'<span>SHA-256 <code data-emdi-sha style="overflow-wrap:anywhere">'+download['sha256']+'</code></span>',html)
-                if download['type']=='emdi-zip' and download['kind']=='portable':
+                if download['type'] in ('emdi-zip','portable-zip') and download['kind']=='portable':
                     mb=round(download['fileSize']/1048576,1)
                     for language in ('Скачать','Download'):
                         html=html.replace(language+' '+c['exe'],language+' ZIP')
