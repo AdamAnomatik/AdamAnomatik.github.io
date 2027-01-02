@@ -1,16 +1,40 @@
-name: Refresh EmDi catalog after a site release
+name: EmDi automatic update package
 on:
   release:
     types: [published, edited, unpublished, deleted]
-permissions:
-  actions: write
+  schedule:
+    - cron: '11 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Optional published tag. Leave blank for a read-only audit.'
+        type: string
+        required: false
+        default: ''
+permissions: {}
+concurrency:
+  group: emdi-package-${{ github.event.release.id || github.event_name }}
+  cancel-in-progress: false
 jobs:
-  dispatch:
-    if: vars.EMDI_CHANNEL_ENABLED == 'true' && github.repository == 'AdamAnomatik/AdamAnomatik.github.io'
+  package:
+    if: github.repository == 'AdamAnomatik/AdamAnomatik.github.io' && github.event.action != 'unpublished' && github.event.action != 'deleted'
+    permissions:
+      contents: write
+    uses: AdamAnomatik/AdamAnomatik.github.io/.github/workflows/emdi-one.yml@5aa22c70b41b8f7d0ecb556c4910aed3ef6e1d43
+    with:
+      tag: ${{ inputs.tag || '' }}
+  refresh:
+    needs: package
+    if: >-
+      always() && !cancelled() && vars.EMDI_CHANNEL_ENABLED == 'true' &&
+      github.repository == 'AdamAnomatik/AdamAnomatik.github.io' &&
+      (needs.package.outputs.packaged == 'true' || github.event_name == 'release')
+    permissions:
+      actions: write
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Reconcile on main without checking out tag contents
+      - name: Refresh signed catalog from main
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST repos/AdamAnomatik/AdamAnomatik.github.io/actions/workflows/emdi.yml/dispatches -f ref=main --silent
