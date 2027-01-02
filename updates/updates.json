@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2027-01-02T09:40:12+00:00",
+  "expiresAt": "2027-01-12T09:40:12+00:00",
+  "applications": {
+    "simplpdf": [
+      {
+        "id": "simplpdf",
+        "name": "SimplPDF",
+        "version": "1.0.0",
+        "channel": "stable",
+        "releaseDate": "2027-01-01T19:07:12Z",
+        "releaseUrl": "https://github.com/AdamAnomatik/SimplPDF-Releases/releases/tag/v1.0.0",
+        "status": "active",
+        "mandatory": false,
+        "minimumClient": 1,
+        "minimumWindowsBuild": 19041,
+        "minimumSupportedVersion": "1.0.0",
+        "changelog": {
+          "ru": [
+            "Полноценный релиз **SimplPDF 1.0.0** для Windows 10 (1809+) и Windows 11 (x64). Установщик работает на уровне пользователя (без прав администратора), среда .NET 8 уже внутри.",
+            "SHA-256 установщика:** `CF567074DBF3F2215B9143339D302637B7DADD3136AA0008DBAE12FD2129FE99`",
+            "Что нового в 1.0.0",
+            "Новый интерфейс «Floating Glass Islands»",
+            "Две современные темы: тёмная **Obsidian Glass** и светлая **Frosted Daylight**, плюс режим фокуса **Zen (F11)**.",
+            "Плавающие стеклянные острова управления, переработанный предпросмотр, разделение экрана одного документа (**Split View**, Ctrl+Alt+S) и линейка чтения (**Reading Ruler**, Ctrl+Shift+R).",
+            "Автоматическое восстановление открытых вкладок и масштаба между запусками.",
+            "Профессиональный набор инструментов PDF (Уровни 1–4)",
+            "Организатор страниц (Ctrl+Shift+G)**: полноэкранный световой стол с перетаскиванием, поворотом, дублированием, извлечением, объединением и слайдером размера карточек.",
+            "ЭЦП и архив**: криптографические цифровые подписи X.509 (\u0007dbe.pkcs7.detached, хранилище сертификатов Windows и .pfx/.p12) с баннером верификации и экспорт в архивный **PDF/A-2b** (sRGB OutputIntent + XMP pdfaid:part=2).",
+            "Сравнение и анализ**: визуальное сравнение двух PDF бок о бок с AI-сводкой изменений, аудит веса PDF («куда ушли мегабайты?»), карточка статистики документа.",
+            "Точные инструменты**: измерение расстояний, периметра (полилиния) и площади (многоугольник) с калибровкой масштаба в 1 клик, умное копирование таблиц в Excel (Ctrl+Shift+T), снимок области (Ctrl+Shift+C), авто-закладки по заголовкам и генерация страницы оглавления.",
+            "Пакетная обработка и печать**: пакетный процессор папок (OCR, авто-обрезка, A4/Letter/A3, водяные знаки, сквозная нумерация Bates, сведение, очистка, сжатие), спуск полос в брошюру (Booklet 2-up), разрезка разворотов, ч/б с сохранением текстового слоя, автовыравнивание сканов (Auto-Deskew), извлечение всех изображений и сборка PDF из картинок.",
+            "Вложения, ссылки, QR и озвучивание**: редактор гиперссылок, менеджер встроенных файлов, генератор QR-кодов (ISO 18004), импорт/экспорт комментариев XFDF 2.0, сведение всех аннотаций, санитизация документа и офлайн-чтение вслух (Windows TTS).",
+            "Качество и проверка",
+            "Пройдено **609 из 609** автоматических тестов (Debug и Release, 0 предупреждений) и все проверки движка DevHarness.",
+            "Автономная сборка проверена вживую на Windows 11 x64 в тёмной и светлой темах без установленного .NET 8 Runtime."
+          ],
+          "en": [
+            "Full release of **SimplPDF 1.0.0** for Windows 10 (1809+) and Windows 11 (x64). Per-user installer — no administrator rights or separate .NET runtime required."
+          ]
+        },
+        "assets": [
+          {
+            "fileName": "SimplPDF-1.0.0-setup.exe",
+            "type": "inno",
+            "kind": "installed",
+            "architecture": "x64",
+            "fileSize": 60887158,
+            "sha256": "cf567074dbf3f2215b9143339d302637b7dadd3136aa0008dbae12fd2129fe99",
+            "downloadUrl": "https://github.com/AdamAnomatik/SimplPDF-Releases/releases/download/v1.0.0/SimplPDF-1.0.0-setup.exe",
+            "publisher": ""
+          }
+        ]
+      }
+    ],
+    "desktopcopy": [
+      {
+        "id": "desktopcopy",
+        "name": "DesktopCopy",
+        "version": "1.1.0",
+        "channel": "stable",
+        "releaseDate": "2026-12-30T11:07:27Z",
+        "releaseUrl": "https://github.com/AdamAnomatik/DesktopCopy-Releases/releases/tag/v1.1.0",
+        "status": "active",
+        "mandatory": false,
+        "minimumClient": 1,
+        "minimumWindowsBuild": 19041,
+        "minimumSupportedVersion": "1.1.0",
+        "changelog": {
+          "ru": [
+            "«Копия» 1.1.0 для Windows x64",
+            "Скачайте **DesktopCopy.exe**, сохраните в постоянной папке и запустите. Установка .NET отдельно не требуется. При обновлении закройте виджет через «Выйти» и замените EXE в той же папке.",
+            "Выбирайте все файлы рабочего стола или отдельные файлы. Счётчик показывает, сколько из выбранных файлов сейчас доступны.",
+            "Копируйте или переносите вручную и в фоне. Для запуска в трее после входа в систему включите «Автозапуск с Windows».",
+            "Смотрите ход обработки и итог по каждому файлу. Кнопка «Повторить» запускает только операции с ошибками.",
+            "При совпадении имён виджет проверяет содержимое и сохраняет разные версии. Если диск назначения отклоняет дополнительные данные NTFS, виджет сохраняет оригинал на рабочем столе и указывает причину в отчёте.",
+            "[Инструкция](https://github.com/AdamAnomatik/DesktopCopy-Releases#readme)"
+          ],
+          "en": []
+        },
+        "assets": [
+          {
+            "fileName": "DesktopCopy.exe",
+            "type": "portable-exe",
+            "kind": "portable",
+            "architecture": "x64",
+            "fileSize": 81888799,
+            "sha256": "35c62718136ef0aca1f2889d71d7811caa76e5d191bcacefe770c2f2206ca685",
+            "downloadUrl": "https://github.com/AdamAnomatik/DesktopCopy-Releases/releases/download/v1.1.0/DesktopCopy.exe",
+            "publisher": ""
+          }
+        ]
+      }
+    ],
+    "simpltask": [
+      {
+        "id": "simpltask",
+        "name": "Simpltask",
+        "version": "0.6.0",
+        "channel": "stable",
+        "releaseDate": "2026-12-30T05:52:32Z",
+        "releaseUrl": "https://github.com/AdamAnomatik/Simpltask-Releases/releases/tag/v0.6.0",
+        "status": "active",
+        "mandatory": false,
+        "minimumClient": 1,
+        "minimumWindowsBuild": 19041,
+        "minimumSupportedVersion": "0.6.0",
+        "changelog": {
+          "ru": [
+            "Что нового (Русский)",
+            "Новый единый дизайн **Spatial Bento Dock** для всех окон приложения (светлая и тёмная темы поддерживаются везде, включая меню трея, «О программе» и мастер настройки).",
+            "2-колоночная сетка закреплённых папок + компактные строки файлов с векторными иконками, встроенным поиском (`Ctrl+F`), навигацией с клавиатуры (`↑`/`↓`, `Enter`, `Alt+1–9`) и копированием пути (`Ctrl+C`).",
+            "В Manager добавлены кнопки **«Добавить папку…»**, **«Добавить файл…»** и переключатель **«Поверх»**.",
+            "Компактные настройки с 3 вкладками, кастомными переключателями и слайдерами прозрачности.",
+            "Исправлены обновление списка при открытии с панели задач, переключение по `Alt+S`, сброс и сохранение размеров окон, прокрутка при ручном ресайзе и производительность рендера."
+          ],
+          "en": [
+            "What’s new in Simpltask 0.6.0",
+            "Spatial Bento Dock Redesign",
+            "Unified modern **Spatial Bento Dock** UI across all windows: Launcher, Manager, Settings, Tray Menu, About, and First-Run Setup.",
+            "2-column Bento folder grid** + compact file rows with semantic vector icons and extension badges (`DIR`, `PDF`, `MD`, `ZIP`, `PNG`, `EXE`).",
+            "Instant inline search** in Launcher (`Ctrl+F` or just start typing), keyboard navigation (`↑`/`↓`/`←`/`→`, `Enter`, `Alt+1–9`), and `Ctrl+C` to copy item path.",
+            "Added **Add folder…**, **Add file…**, and an interactive **Pin** toggle directly in Simpltask Manager; replaced emoji icons with unified vector graphics.",
+            "Compact **tabbed Settings** (General / Appearance / Behavior) with custom toggle switches, segmented controls, and slim opacity sliders.",
+            "Tray Menu, About, and Setup windows now fully adapt to Light and Dark themes.",
+            "Fixes & Performance",
+            "Fixed Launcher not reloading items when restored from the taskbar; added live sync when Manager updates items.",
+            "Global hotkey (`Alt+S`) now properly toggles (opens and hides) Launcher with instant response.",
+            "Atomic settings persistence under a single lock; Reset Size now resets both Launcher and Manager dimensions.",
+            "Hardened `items.json` and `settings.json` storage (mutex locking, retries, path normalization, `null`/`NaN` protection, `FlyoutHeight` up to 900 DIP).",
+            "Eliminated synchronous disk I/O from UI item converters, moved taskbar UI Automation off the UI thread, froze dynamic brushes, fixed x64 `PropVariant` size, and added `PerMonitorV2` DPI manifest to Manager.",
+            "SHA-256",
+            "```text",
+            "```"
+          ]
+        },
+        "assets": [
+          {
+            "fileName": "Simpltask-Setup-0.6.0.exe",
+            "type": "nsis",
+            "kind": "installed",
+            "architecture": "x64",
+            "fileSize": 45630740,
+            "sha256": "c441359a834360d28ce8014342ed157985439cb93a606cbb707d2948fffcffb2",
+            "downloadUrl": "https://github.com/AdamAnomatik/Simpltask-Releases/releases/download/v0.6.0/Simpltask-Setup-0.6.0.exe",
+            "publisher": ""
+          }
+        ]
+      }
+    ],
+    "simplplayer": [
+      {
+        "id": "simplplayer",
+        "name": "SimplPlayer",
+        "version": "1.2.0",
+        "channel": "stable",
+        "releaseDate": "2026-12-30T07:37:38Z",
+        "releaseUrl": "https://github.com/AdamAnomatik/SimplPlayer-Releases/releases/tag/v1.2.0",
+        "status": "active",
+        "mandatory": false,
+        "minimumClient": 1,
+        "minimumWindowsBuild": 19041,
+        "minimumSupportedVersion": "1.2.0",
+        "changelog": {
+          "ru": [],
+          "en": [
+            "SimplPlayer 1.2.0",
+            "New Design — Compact Floating Island",
+            "Unified obsidian & indigo visual language across MiniPlayer, Manager, Equalizer, Settings, and Now-Playing Toast.",
+            "Capsule MiniPlayer with circular artwork/spectrum, visible Shuffle & Repeat controls, and direct file drag-and-drop.",
+            "Now-Playing Toast now shows artist/station subtitle, LIVE badge for radio, and quick Next track button.",
+            "10-band Equalizer upgraded with 5 built-in presets (Flat, Bass, Vocal, Club, Acoustic) and modern lightweight sliders.",
+            "Smart Manager & Radio Persistence",
+            "Persisted Radio state**: selected country filter and last played station now persist across restarts and restore automatically when opening Radio.",
+            "Duplicate-free UI**: adding or dragging tracks into playlists or the queue automatically skips duplicates; double-clicking a library track plays it immediately (focusing existing queue entries instead of duplicating).",
+            "Quick actions & shortcuts**: Save Queue as Playlist, Clear Playlist, search clear (×) buttons, full context menus, Explorer drag-and-drop, and Delete / Ctrl+F / F2 shortcuts.",
+            "Stability & Performance Fixes",
+            "Fixed MediaFoundationReader disposal race in live radio streaming, NAudioAudioPlayer EOF replay & crossfade teardown races, BiQuad NaN filter lockup, and single-instance IPC pipe disconnect crash.",
+            "Eliminated 30+ brush/sec allocations in MiniPlayer, paused 30 FPS equalizer rendering when idle, fixed tray icon recovery after \u001bxplorer.exe restart, and replaced per-file thread spawning in MediaLibraryService.",
+            "SHA-256 (SimplPlayer-1.2.0-win-x64-setup.exe):** `6F9DB77111FEBD2BBFA328B3C938BA22ED25E38B7765CE7A7625EEFB48D83C55`"
+          ]
+        },
+        "assets": [
+          {
+            "fileName": "SimplPlayer-1.2.0-win-x64-setup.exe",
+            "type": "inno",
+            "kind": "installed",
+            "architecture": "x64",
+            "fileSize": 72218360,
+            "sha256": "6f9db77111febd2bbfa328b3c938ba22ed25e38b7765ce7a7625eefb48d83c55",
+            "downloadUrl": "https://github.com/AdamAnomatik/SimplPlayer-Releases/releases/download/v1.2.0/SimplPlayer-1.2.0-win-x64-setup.exe",
+            "publisher": ""
+          }
+        ]
+      }
+    ],
+    "simplnote": [
+      {
+        "id": "simplnote",
+        "name": "SimplNote",
+        "version": "1.2.0",
+        "channel": "stable",
+        "releaseDate": "2026-12-30T09:08:05Z",
+        "releaseUrl": "https://github.com/AdamAnomatik/SimplNote-Releases/releases/tag/v1.2.0",
+        "status": "active",
+        "mandatory": false,
+        "minimumClient": 1,
+        "minimumWindowsBuild": 17763,
+        "minimumSupportedVersion": "1.2.0",
+        "changelog": {
+          "ru": [
+            "SimplNote 1.2.0 — Quantum Capsule  ### What's New / Что нового - **Quantum Capsule (Dynamic Island) UI:** Collapse your daily sticky note in one click into a compact 48px floating pill displaying the date, open task count, and your top active note — and expand back instantly. - **Segmented Daily Progress & Quick Add:** Visual progress bar across your day's entries and a one-click + button in the capsule header. - **Live Smart-Date Chip in Quick Capture:** Typing a date (e.g. 15.01) now displays a live destination d"
+          ],
+          "en": []
+        },
+        "assets": [
+          {
+            "fileName": "SimplNote-1.2.0-win-x64-setup.exe",
+            "type": "inno",
+            "kind": "installed",
+            "architecture": "x64",
+            "fileSize": 56266147,
+            "sha256": "ed1bf4cab56b10752394d293cd41c5ee20c54811949f6ab7c4d12995d6c712a6",
+            "downloadUrl": "https://github.com/AdamAnomatik/SimplNote-Releases/releases/download/v1.2.0/SimplNote-1.2.0-win-x64-setup.exe",
+            "publisher": ""
+          }
+        ]
+      }
+    ],
+    "pidjmail": [
+      {
+        "id": "pidjmail",
+        "name": "Pidjmail",
+        "version": "0.7.15",
+        "channel": "stable",
+        "releaseDate": "2026-12-31T15:27:55Z",
+        "releaseUrl": "https://github.com/AdamAnomatik/Pidjmail-Releases/releases/tag/v0.7.15",
+        "status": "active",
+        "mandatory": false,
+        "minimumClient": 1,
+        "minimumWindowsBuild": 19041,
+        "minimumSupportedVersion": "0.7.15",
+        "changelog": {
+          "ru": [
+            "Что нового",
+            "Фильтры, группировка по отправителю и ответы на письма в большом ящике работают с частью списка вокруг открытого письма. «Отправленные» и архив также загружаются по мере прокрутки.",
+            "В **Настройки → Память** добавлен режим «Облегчённые чаты» для Telegram и VK WorkSpace. Он выгружает крупные фотографии с заданными размерами, когда они далеко за пределами экрана. При прокрутке они могут загрузиться повторно.",
+            "Ctrl+Shift+M** показывает расход по процессам. Можно включить автоочистку кеша при превышении порога и отдельно сохранять данные Telegram и VK WorkSpace в локальном отчёте о скачке.",
+            "Ctrl+K** открывает команды, поиск писем и вложений, контакты, создание задачи и проверку обновлений. Перед установкой Pidjmail проверяет SHA-256 по данным GitHub и делает резервную копию. Поддерживается возврат к предыдущему выпуску.",
+            "В «Центре вложений» доступны фильтры, история версий по имени, сравнение содержимого и сохранение в ZIP. Файл из письма можно подготовить для переноса в чат. Отправку нужно подтвердить в самом чате.",
+            "Отметьте «Жду ответа» и выберите срок. Напоминание остаётся у вас. Перед отправкой Pidjmail предупреждает о пропущенном вложении, пустой теме, возможном повторе и новых внешних адресатах в смешанной рассылке.",
+            "Память при открытой почте и чате",
+            "Сравнили три запуска каждой версии на двух тестовых ящиках с 200 000 писем. В таблице приведены медианы в МиБ для всех процессов Pidjmail. Использованы локальные страницы чатов без входа в аккаунты.",
+            "| Сценарий | Выделено в 0.7.14 → 0.7.15 | В ОЗУ в 0.7.14 → 0.7.15 |",
+            "| Почта и Telegram, первое открытие | 450 → 429 | 336 → 312 |",
+            "| Почта и VK WorkSpace, первое открытие | 455 → 427 | 338 → 311 |",
+            "| Telegram с медиа и группировкой писем | 606 → 516 | 374 → 330 |",
+            "| VK WorkSpace с медиа и группировкой писем | 616 → 516 | 371 → 322 |",
+            "Для сценария с медиа в новой версии включены облегчённые чаты. При группировке в окне осталось 384 строки вместо 200 000. Объём физической памяти зависит от нагрузки на Windows. В отдельных сценариях он вырос, в том числе при просмотре медиа без группировки и повторном открытии обычного чата. Проверить свой ящик можно в **Ctrl+Shift+M**.",
+            "Двухчасовой тест на промежуточной сборке прошёл 60 переключений без сбоя. В одном дополнительном тесте готовой сборки после 24 переключений процесс не завершился за 90 секунд. В двух повторах завершение заняло меньше секунды. Причина единичной задержки не установлена.",
+            "Установка",
+            "Закройте приложение через значок в трее и сохраните копию профиля и папок почты. Установите новую версию в прежнюю папку. **Установщик без цифровой подписи.** На чистой Windows проверены обновление, возврат к 0.7.14, повторное обновление и удаление с сохранением тестового профиля. При откате приложение возвращается к прежней версии без автоматической замены данных."
+          ],
+          "en": [
+            "| --- | ---: | ---: |",
+            "What’s new",
+            "In large mailboxes, filters, grouping by sender and replies now use a window of rows near the open message. Sent and Archive also load as you scroll.",
+            "Turn on **Lightweight chats** under **Settings → Memory** for Telegram and VK WorkSpace. Large photos with fixed dimensions can be unloaded far from the viewport. Scrolling back may download them again.",
+            "Press **Ctrl+Shift+M** to see memory by process. Enable automatic cache cleanup at the threshold and optionally list Telegram and VK WorkSpace separately in local spike reports.",
+            "Press **Ctrl+K** for commands, mail and attachment search, contacts, new tasks and update checks. Before installation Pidjmail verifies the SHA-256 digest from GitHub and makes a backup. You can return to the previous release.",
+            "The attachment center has filters, version history by filename, content comparison and ZIP export. Prepare a file for dragging from a message into a chat, then confirm sending in the chat.",
+            "Set a private reply deadline when composing. Pidjmail also checks for missing attachments, blank subjects, potential duplicates and unfamiliar external addresses on mixed recipient lists.",
+            "In three runs per version with two synthetic mailboxes and 200,000 messages, grouping mail by sender no longer transferred the full message list to the window. Median private memory committed by all processes fell from 606 to 516 MiB with Telegram and from 616 to 516 MiB with VK WorkSpace in the grouped media scenario. These measurements used local chat fixtures with the new lightweight mode enabled in 0.7.15. Physical RAM usage varied with system load and increased in some ungrouped scenarios.",
+            "Unsigned Windows x64 installer.** Exit Pidjmail from the tray, back up your profile and mail folders, then install into the existing directory. Upgrading from 0.7.14, rolling back, upgrading again and uninstalling were tested on a clean Windows system with an encrypted test profile.",
+            "One additional run did not exit within 90 seconds after 24 switches. Both repeats exited in under a second. The cause of the one-off delay is unknown.",
+            "SHA-256",
+            "`1e8cac7b01d6549553a2d27a13265194f7468339750cd6ce1d14e9c812f215cd`"
+          ]
+        },
+        "assets": [
+          {
+            "fileName": "Pidjmail-Setup-0.7.15-x64.exe",
+            "type": "nsis",
+            "kind": "installed",
+            "architecture": "x64",
+            "fileSize": 115520593,
+            "sha256": "1e8cac7b01d6549553a2d27a13265194f7468339750cd6ce1d14e9c812f215cd",
+            "downloadUrl": "https://github.com/AdamAnomatik/Pidjmail-Releases/releases/download/v0.7.15/Pidjmail-Setup-0.7.15-x64.exe",
+            "publisher": ""
+          }
+        ]
+      }
+    ],
+    "wave": [
+      {
+        "id": "wave",
+        "name": "Wave",
+        "version": "1.3.0",
+        "channel": "stable",
+        "releaseDate": "2026-12-30T10:50:24Z",
+        "releaseUrl": "https://github.com/AdamAnomatik/Wave/releases/tag/v1.3.0",
+        "status": "active",
+        "mandatory": false,
+        "minimumClient": 1,
+        "minimumWindowsBuild": 19041,
+        "minimumSupportedVersion": "1.3.0",
+        "changelog": {
+          "ru": [
+            "Wave 1.3.0 — Precision Rotary Deck («Акустический диск»)",
+            "What’s New / Что нового"
+          ],
+          "en": [
+            "Hi-Fi Rotary Deck UI:** Precision 21-tick rotary volume dial with glowing progress arc, center tap-to-mute, −10 / +10 step buttons, mouse-wheel volume control, and hardware channel rows.",
+            "Dark & Light Themes:** Modern Dark theme by default + Light theme toggle, 6 curated accent presets + custom color picker, fully themed Settings panel and context menu.",
+            "Real-time Core Audio Sync & Async Control:** Subscribes to IMMNotificationClient & IAudioEndpointVolumeCallback for instant volume/device updates, moves volume & mute writes off the UI thread, and switches **Communications** role alongside Console and Multimedia.",
+            "Bluetooth Upgrades:** 1-click Bluetooth radio power toggle (Radio.SetStateAsync), live battery level badges for Bluetooth headsets & peripherals, proper cancellation on exit, and fixed discovery timer cleanup.",
+            "Upgraded Mini Bar & Autostart:** Compact bar now includes quick Mute, volume percentage, level meter, and scroll-wheel volume adjustment. Added **Launch with Windows** toggle in menu and Settings.",
+            "Zero Per-Frame Render Leaks & Automated Tests:** Cached frozen vector geometries in Mark, eliminated 66-curve per-frame allocations, fixed CancellationTokenSource & AudioMonitor disposal, and added 21 automated xUnit + WPF smoke tests.",
+            "Checksum (SHA-256)",
+            "```",
+            "```"
+          ]
+        },
+        "assets": [
+          {
+            "fileName": "Wave.exe",
+            "type": "portable-exe",
+            "kind": "portable",
+            "architecture": "x64",
+            "fileSize": 81935861,
+            "sha256": "7b85d0cf310f6afb0391965b44ba4243d5298c7675d51a6c67349bc2946d2137",
+            "downloadUrl": "https://github.com/AdamAnomatik/Wave/releases/download/v1.3.0/Wave.exe",
+            "publisher": ""
+          }
+        ]
+      }
+    ],
+    "simplclip": [
+      {
+        "id": "simplclip",
+        "name": "SimplClip",
+        "version": "1.0.0",
+        "channel": "stable",
+        "releaseDate": "2027-01-01T21:25:26Z",
+        "releaseUrl": "https://github.com/AdamAnomatik/SimplClip-Releases/releases/tag/v1.0.0",
+        "status": "active",
+        "mandatory": false,
+        "minimumClient": 1,
+        "minimumWindowsBuild": 19041,
+        "minimumSupportedVersion": "1.0.0",
+        "changelog": {
+          "ru": [],
+          "en": [
+            "SimplClip 1.0.0",
+            "First full 1.0.0 release of **SimplClip** — a fast, modern, 100% free & local-only clipboard manager for Windows by EmDiSoftware (licensing completely removed).",
+            "Highlights",
+            "Bottom Ribbon Strip & Compact Vertical List:** Instant `Ctrl+Shift+V` horizontal card ribbon or compact Win+V-style vertical list, freely resizable from any edge with remembered sizes and Compact / Normal / Large densities.",
+            "Dark, Light & System themes** with instant switching and English / Russian localization.",
+            "Rich clipboard history:** Text, HTML/RTF rich text, URLs, color swatches, images (with offline Windows OCR, gradient screenshot framing, and alpha-safe compression), and files/folders.",
+            "Pinboards, Interactive Snippets & `#tags`:** Color-coded pinboards, dynamic `{date}`/`{time}`/`{uuid}`/`{clipboard}`/`{input:...}` snippets, custom aliases, and `#tag` search.",
+            "Power workflows:** Direct Paste (`Enter`), Plain-Text paste (`Shift+Enter` or global `Ctrl+Shift+Alt+V`), Paste Queue (`Ctrl+Shift+Q` with floating HUD), Command Palette (`Ctrl+K`) with non-destructive transforms & multi-card merge, Quick-Paste (`Alt+1`–`9`), Smart Inspector (`Space` with JSON/JWT/timestamp decoding & entity extraction), and Undo delete (`Ctrl+Z`).",
+            "Privacy & security by default:** Local Windows DPAPI encryption at rest (`SCENC1:`), automatic password-manager & Windows clipboard privacy flag blocking, automatic OTP / API-key / card masking & auto-expiry, Screen Share protection mode, timed Private Mode, and one-click Windows clipboard clearing.",
+            "SHA-256",
+            "```",
+            "```"
+          ]
+        },
+        "assets": [
+          {
+            "fileName": "SimplClip-1.0.0-win-x64-setup.exe",
+            "type": "inno",
+            "kind": "installed",
+            "architecture": "x64",
+            "fileSize": 63290623,
+            "sha256": "fa794c7a03b5aba25421e0d6954dbb9439d93ef83c31d7150b92586dc53f2cc4",
+            "downloadUrl": "https://github.com/AdamAnomatik/SimplClip-Releases/releases/download/v1.0.0/SimplClip-1.0.0-win-x64-setup.exe",
+            "publisher": ""
+          }
+        ]
+      }
+    ],
+    "simplpass": [
+      {
+        "id": "simplpass",
+        "name": "SimplPass",
+        "version": "1.0.1",
+        "channel": "stable",
+        "releaseDate": "2026-10-14T07:59:31Z",
+        "releaseUrl": "https://github.com/AdamAnomatik/SimplPass-Releases/releases/tag/v1.0.1",
+        "status": "active",
+        "mandatory": false,
+        "minimumClient": 1,
+        "minimumWindowsBuild": 19041,
+        "minimumSupportedVersion": "1.0.1",
+        "changelog": {
+          "ru": [
+            "Русский",
+            "Исправлено",
+            "Версия 1.0.0 закрывалась сразу после запуска, а окно пароля для защищённых файлов не открывалось. В 1.0.1 оба окна запускаются нормально. Если вы установили 1.0.0, установите 1.0.1 поверх: защищённые папки и настройки сохранятся.",
+            "О программе",
+            "SimplPass — защита папок паролем прямо на вашем компьютере. Папка остаётся на своём месте, имена файлов видны в Проводнике, а содержимое зашифровано.",
+            "Возможности",
+            "Защита любой обычной папки на месте, без файлов-контейнеров и букв дисков.",
+            "Шифрование содержимого AES-256-GCM, ключ из пароля по Argon2id.",
+            "Окно пароля показывает, какая программа открывает какой файл и из какой папки, и предупреждает о Caps Lock.",
+            "Пункт «Защитить с SimplPass» в контекстном меню папок Проводника (в Windows 11 — в «Показать дополнительные параметры»).",
+            "Понятные состояния «Защищено», «Открыто», «Операция прервана» и безопасное восстановление.",
+            "Попытка автоматической блокировки открытых папок при блокировке сеанса Windows.",
+            "Родной вид Windows 11 со светлой и тёмной темой, интерфейс на русском и английском.",
+            "Полностью локальная работа без учётной записи, серверов и телеметрии.",
+            "Важно",
+            "Забытый пароль восстановить нельзя. Храните отдельные копии важных файлов.",
+            "SimplPass не проходил независимый аудит безопасности и не стирает данные безвозвратно.",
+            "Если на компьютере нет официального драйвера Dokany 2.3.1.1000, установщик поставит его и один раз запросит права администратора.",
+            "Размер установщика: **55 871 492 байт",
+            "Системные требования",
+            "64-разрядная Windows 10 версии 2004 (сборка 19041) или новее либо Windows 11",
+            "Локальный несъёмный диск NTFS для защищённых папок",
+            "Примечание",
+            "Установщик не подписан цифровой подписью, поэтому Windows SmartScreen может показать стандартное предупреждение при первом запуске."
+          ],
+          "en": [
+            "SimplPass 1.0.1",
+            "SHA-256:",
+            "`01DC92154EC81F5949A64086B9B1C2C6E3623601C3632CE7FD71323F7D83FB9C`",
+            "English",
+            "Fixed",
+            "Version 1.0.0 closed right after starting, and the password prompt for protected files did not open. In 1.0.1 both start normally. If you installed 1.0.0, install 1.0.1 over it: protected folders and settings are kept.",
+            "About",
+            "SimplPass — password-protected folders right on your computer. The folder stays where it is and its file names stay visible in File Explorer, while the contents are encrypted.",
+            "Features",
+            "Protect any regular folder in place, with no container files or drive letters.",
+            "AES-256-GCM content encryption with a key derived from your password by Argon2id.",
+            "The password prompt shows which app is opening which file from which folder, and warns about Caps Lock.",
+            "A **Protect with SimplPass** command in the File Explorer folder menu (on Windows 11 under **Show more options**).",
+            "Clear Protected, Open and Operation interrupted states with safe recovery.",
+            "An automatic attempt to lock open folders when Windows locks your session.",
+            "Native Windows 11 look with light and dark themes; Russian and English interface.",
+            "Fully local: no account, servers or telemetry.",
+            "Important",
+            "A forgotten password cannot be recovered. Keep separate copies of important files.",
+            "SimplPass has not had an independent security audit and does not erase data permanently.",
+            "If the official Dokany 2.3.1.1000 driver is missing, Setup installs it and asks for administrator approval once.",
+            "Installer size: **55,871,492 bytes",
+            "SHA-256:",
+            "`01DC92154EC81F5949A64086B9B1C2C6E3623601C3632CE7FD71323F7D83FB9C`",
+            "System requirements",
+            "64-bit Windows 10 version 2004 (build 19041) or later, or Windows 11",
+            "A fixed local NTFS drive for protected folders",
+            "Note",
+            "The installer is not digitally signed, so Windows SmartScreen may show a standard warning on first launch."
+          ]
+        },
+        "assets": [
+          {
+            "fileName": "SimplPass-1.0.1-win-x64-setup.exe",
+            "type": "inno",
+            "kind": "installed",
+            "architecture": "x64",
+            "fileSize": 55871492,
+            "sha256": "01dc92154ec81f5949a64086b9b1c2c6e3623601c3632ce7fd71323f7d83fb9c",
+            "downloadUrl": "https://github.com/AdamAnomatik/SimplPass-Releases/releases/download/v1.0.1/SimplPass-1.0.1-win-x64-setup.exe",
+            "publisher": ""
+          }
+        ]
+      }
+    ],
+    "simplbuild": [],
+    "simpldisk": [],
+    "simplpage": [],
+    "emditech": [],
+    "emdiengine": []
+  }
+}
